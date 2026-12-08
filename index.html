@@ -36,79 +36,86 @@
   </script>
   <style>
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #F4F7FB;
-      color: #0F172A;
-      overflow-x: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
     .glass-header {
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(14px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
     }
     .sidebar-drawer {
-      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .custom-scroll::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
       border-radius: 9999px;
     }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: transparent;
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
-
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/40 to-teal-50/40 text-slate-800 antialiased">
   <!-- ===================================================================== -->
-  <!-- HALAMAN LOGIN (OTOMATIS AUTO-FILL NAMA SAAT NIK TERVERIFIKASI)       -->
+  <!-- HALAMAN LOGIN (NIK + AUTO NAMA + PASSWORD)                            -->
   <!-- ===================================================================== -->
-  <section id="loginSection" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-indigo-950 via-indigo-900 to-teal-900 relative overflow-hidden">
-    <!-- Elemen dekoratif visual -->
-    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/20 blur-3xl"></div>
-    <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-400/20 blur-3xl"></div>
-
-    <div class="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20">
-      <!-- Panel Kiri: Visual & Ilustrasi Hidup -->
-      <div class="lg:col-span-6 bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-600 p-7 sm:p-10 text-white flex flex-col justify-between relative">
-        <div>
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide">
+  <section id="loginSection" class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-4xl bg-white/95 rounded-3xl shadow-soft border border-slate-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Panel Kiri: Visual Branding & Ilustrasi Ritel -->
+      <div class="lg:col-span-6 bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-600 p-7 sm:p-9 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="relative z-10">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide backdrop-blur-xs">
             <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-            Retail Analytics • Program New Member
+            Retail Analytics Portal
           </span>
-          <h1 class="mt-5 text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">
-            Monitoring Program New Member Terintegrasi
+          <h1 class="mt-4 text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            Monitoring Program New Member
           </h1>
-          <p class="mt-3 text-sm sm:text-base text-indigo-100 leading-relaxed">
-            Pantau pencapaian YTD &amp; MTD, kontribusi sales member, serta performa per AM dan per AC secara real-time di berbagai perangkat.
+          <p class="mt-2.5 text-sm text-indigo-100 leading-relaxed">
+            Pantau pencapaian YTD &amp; MTD per Area Manager (AM), Area Coordinator (AC), serta performa setiap toko yang terkunci pada master <span class="font-bold text-white">STRUKTUR</span>.
           </p>
         </div>
 
-        <!-- Ilustrasi SVG Modern -->
-        <div class="my-6 flex items-center justify-center">
-          <svg class="w-full max-w-xs h-auto drop-shadow-lg" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Pertumbuhan Member">
-            <rect x="12" y="14" width="296" height="152" rx="20" fill="white" fill-opacity="0.12" stroke="white" stroke-opacity="0.25" />
-            <rect x="34" y="102" width="28" height="42" rx="7" fill="#A5F3FC" />
-            <rect x="76" y="78" width="28" height="66" rx="7" fill="#67E8F9" />
-            <rect x="118" y="54" width="28" height="90" rx="7" fill="#FDE68A" />
-            <rect x="160" y="38" width="28" height="106" rx="7" fill="#FFFFFF" />
-            <path d="M48 92L90 66L132 46L174 28L235 42L276 24" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="174" cy="28" r="6" fill="#34D399" stroke="#FFFFFF" stroke-width="2" />
-            <circle cx="276" cy="24" r="6" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2" />
-            <rect x="205" y="64" width="88" height="78" rx="14" fill="#0F172A" fill-opacity="0.32" stroke="white" stroke-opacity="0.2" />
-            <text x="249" y="92" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="700">MEMBER PACE</text>
-            <text x="249" y="114" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">YTD &amp; MTD</text>
-            <text x="249" y="131" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="700">LIVE SYNC</text>
+        <div class="my-6 relative z-10 rounded-2xl bg-white/10 p-3 backdrop-blur-sm border border-white/15">
+          <svg viewBox="0 0 360 150" class="w-full h-auto" role="img" aria-label="Ilustrasi Grafik Performa New Member">
+            <defs>
+              <linearGradient id="barGradA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6EE7B7" />
+                <stop offset="100%" stop-color="#14B8A6" />
+              </linearGradient>
+              <linearGradient id="barGradB" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C4B5FD" />
+                <stop offset="100%" stop-color="#818CF8" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="360" height="150" rx="14" fill="rgba(15,23,42,0.18)" />
+            <line x1="28" y1="122" x2="332" y2="122" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+            <rect x="46" y="74" width="26" height="48" rx="6" fill="url(#barGradB)" />
+            <rect x="98" y="52" width="26" height="70" rx="6" fill="url(#barGradA)" />
+            <rect x="150" y="64" width="26" height="58" rx="6" fill="url(#barGradB)" />
+            <rect x="202" y="38" width="26" height="84" rx="6" fill="url(#barGradA)" />
+            <rect x="254" y="46" width="26" height="76" rx="6" fill="url(#barGradB)" />
+            <polyline points="59,66 111,44 163,56 215,30 267,38 308,24" fill="none" stroke="#FDE047" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="59" cy="66" r="4" fill="#FDE047" />
+            <circle cx="111" cy="44" r="4" fill="#FDE047" />
+            <circle cx="163" cy="56" r="4" fill="#FDE047" />
+            <circle cx="215" cy="30" r="4" fill="#FDE047" />
+            <circle cx="267" cy="38" r="4" fill="#FDE047" />
+            <circle cx="308" cy="24" r="4" fill="#FDE047" />
           </svg>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
+        <div class="grid grid-cols-3 gap-2.5 text-center relative z-10">
           <div class="rounded-2xl bg-white/10 p-2.5 backdrop-blur-sm">
-            <p class="font-extrabold text-sm sm:text-base">211 Toko</p>
-            <p class="text-indigo-100 text-[11px]">Master Terkunci</p>
+            <p class="font-extrabold text-sm sm:text-base">AM &amp; AC</p>
+            <p class="text-indigo-100 text-[11px]">Rekap Hierarki</p>
           </div>
           <div class="rounded-2xl bg-white/10 p-2.5 backdrop-blur-sm">
             <p class="font-extrabold text-sm sm:text-base">YTD &amp; MTD</p>
@@ -838,70 +845,70 @@
         <div class="overflow-y-auto overflow-x-hidden max-h-[470px] custom-scroll">
           <table class="w-full text-left border-collapse table-fixed">
             <thead class="sticky top-0 z-10">
-              <tr class="bg-slate-50/95 border-b border-slate-200 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-tight text-slate-600 select-none">
-                <th class="py-3 px-2 sm:px-3 w-[8%] cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="kdStore">
-                  <div class="flex items-center gap-1">
+              <tr class="bg-slate-50/95 border-b border-slate-200 text-[10px] font-extrabold uppercase tracking-tight text-slate-600 select-none">
+                <th class="py-3 px-1.5 w-[7%] cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="kdStore">
+                  <div class="flex items-center gap-0.5 leading-tight">
                     <span>KD Store</span>
                     <span class="sort-indicator text-slate-400" data-indicator="kdStore">↕</span>
                   </div>
                 </th>
-                <th class="py-3 px-2 sm:px-3 w-[20%] cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="namaStore">
-                  <div class="flex items-center gap-1">
+                <th class="py-3 px-1.5 w-[18%] cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="namaStore">
+                  <div class="flex items-center gap-0.5 leading-tight">
                     <span>Nama Store</span>
                     <span class="sort-indicator text-slate-400" data-indicator="namaStore">↕</span>
                   </div>
                 </th>
-                <th class="py-3 px-2 sm:px-3 w-[12%] cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="ac">
-                  <div class="flex items-center gap-1">
+                <th class="py-3 px-1.5 w-[12%] cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="ac">
+                  <div class="flex items-center gap-0.5 leading-tight">
                     <span>AC</span>
                     <span class="sort-indicator text-slate-400" data-indicator="ac">↕</span>
                   </div>
                 </th>
-                <th class="py-3 px-2 sm:px-3 w-[11%] cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="am">
-                  <div class="flex items-center gap-1">
+                <th class="py-3 px-1.5 w-[11%] cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="am">
+                  <div class="flex items-center gap-0.5 leading-tight">
                     <span>AM</span>
                     <span class="sort-indicator text-slate-400" data-indicator="am">↕</span>
                   </div>
                 </th>
-                <th class="py-3 px-2 sm:px-3 w-[8%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="ytdTotalNew">
-                  <div class="flex items-center justify-end gap-1">
+                <th class="py-3 px-1.5 w-[7%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="ytdTotalNew">
+                  <div class="flex items-center justify-end gap-0.5 leading-tight">
                     <span>YTD (H)</span>
                     <span class="sort-indicator text-slate-400" data-indicator="ytdTotalNew">↕</span>
                   </div>
                 </th>
-                <th class="py-3 px-2 sm:px-3 w-[8%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="ytdTarget">
-                  <div class="flex items-center justify-end gap-1">
+                <th class="py-3 px-1.5 w-[7%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="ytdTarget">
+                  <div class="flex items-center justify-end gap-0.5 leading-tight">
                     <span>Target (J)</span>
                     <span class="sort-indicator text-slate-400" data-indicator="ytdTarget">↕</span>
                   </div>
                 </th>
-                <th class="py-3 px-2 sm:px-3 w-[8%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="ytdAchvPct">
-                  <div class="flex items-center justify-end gap-1">
-                    <span>Achv YTD</span>
-                    <span class="sort-indicator text-slate-400" data-indicator="ytdAchvPct">↕</span>
-                  </div>
-                </th>
-                <th class="py-3 px-2 sm:px-3 w-[8%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="ytdPerDayStore">
-                  <div class="flex items-center justify-end gap-1">
-                    <span>New/Hr/Tk</span>
+                <th class="py-3 px-1 w-[9%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="ytdPerDayStore">
+                  <div class="flex items-center justify-end gap-0.5 leading-tight">
+                    <span>New/Hr/Tk YTD</span>
                     <span class="sort-indicator text-slate-400" data-indicator="ytdPerDayStore">↕</span>
                   </div>
                 </th>
-                <th class="py-3 px-2 sm:px-3 w-[8%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="mtdNewMember">
-                  <div class="flex items-center justify-end gap-1">
+                <th class="py-3 px-1.5 w-[8%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="mtdNewMember">
+                  <div class="flex items-center justify-end gap-0.5 leading-tight">
                     <span>New Member MTD</span>
                     <span class="sort-indicator text-slate-400" data-indicator="mtdNewMember">↕</span>
                   </div>
                 </th>
-                <th class="py-3 px-2 sm:px-3 w-[9%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="mtdSalesContrib">
-                  <div class="flex items-center justify-end gap-1">
+                <th class="py-3 px-1 w-[12%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="mtdPerDayStore">
+                  <div class="flex items-center justify-end gap-0.5 leading-tight">
+                    <span>New MTD/HR/Tko</span>
+                    <span class="sort-indicator text-slate-400" data-indicator="mtdPerDayStore">↕</span>
+                  </div>
+                </th>
+                <th class="py-3 px-1.5 w-[10%] text-right cursor-pointer hover:bg-indigo-50/70 transition" data-sort-col="mtdSalesContrib">
+                  <div class="flex items-center justify-end gap-0.5 leading-tight">
                     <span>%Sales Member</span>
                     <span class="sort-indicator text-slate-400" data-indicator="mtdSalesContrib">↕</span>
                   </div>
                 </th>
               </tr>
             </thead>
-            <tbody id="storeTableBody" class="divide-y divide-slate-100 text-[11px] sm:text-xs text-slate-700">
+            <tbody id="storeTableBody" class="divide-y divide-slate-100 text-[11px] text-slate-700">
               <tr>
                 <td colspan="10" class="py-8 text-center text-slate-400">Belum ada data ditampilkan.</td>
               </tr>
@@ -2114,6 +2121,34 @@
     function renderStoreTable(filteredStores) {
       const tbody = document.getElementById('storeTableBody');
 
+      // Helper gradasi Merah -> Kuning -> Hijau transparan berdasarkan nilai dan rentang [minVal..maxVal]
+      const buildGradientBarStyle = (val, minVal, maxVal) => {
+        const span = maxVal - minVal;
+        const ratio = span > 0 ? Math.min(1, Math.max(0, (val - minVal) / span)) : (val > 0 ? 1 : 0);
+        const barWidthPct = val <= 0 ? 0 : Math.max(12, Math.min(100, ratio * 100));
+
+        let rCol, gCol, bCol, textHex;
+        if (ratio < 0.5) {
+          const t = ratio / 0.5;
+          rCol = Math.round(220 + (234 - 220) * t);
+          gCol = Math.round(38 + (179 - 38) * t);
+          bCol = Math.round(38 + (8 - 38) * t);
+          textHex = ratio < 0.25 ? '#991B1B' : '#854D0E';
+        } else {
+          const t = (ratio - 0.5) / 0.5;
+          rCol = Math.round(234 + (22 - 234) * t);
+          gCol = Math.round(179 + (163 - 179) * t);
+          bCol = Math.round(8 + (74 - 8) * t);
+          textHex = '#166534';
+        }
+
+        const fillAlpha = (0.28 + Math.abs(ratio - 0.5) * 0.36).toFixed(2);
+        const barBgColor = `rgba(${rCol}, ${gCol}, ${bCol}, ${fillAlpha})`;
+        const barBorderColor = `rgba(${rCol}, ${gCol}, ${bCol}, 0.65)`;
+
+        return { barWidthPct, barBgColor, barBorderColor, textHex };
+      };
+
       // Enrich baris toko dengan nilai metrik terhitung agar dapat di-sort dari kolom mana pun
       const enrichedStores = filteredStores.map(s => {
         const y = s.ytd || {};
@@ -2125,6 +2160,8 @@
         const perDayStore = yHk > 0 ? (yTotal / yHk) : 0;
 
         const mNew = toNum(m.newMember);
+        const mHk = toNum(m.hk);
+        const mPerDayStore = mHk > 0 ? (mNew / mHk) : 0;
         const mSalesAll = toNum(m.salesAll);
         const mSalesMember = toNum(m.salesMember);
         const salesContrib = mSalesAll > 0 ? (mSalesMember / mSalesAll) * 100 : 0;
@@ -2140,6 +2177,7 @@
           ytdAchvPct: achvPct,
           ytdPerDayStore: perDayStore,
           mtdNewMember: mNew,
+          mtdPerDayStore: mPerDayStore,
           mtdSalesContrib: salesContrib
         };
       });
@@ -2150,6 +2188,7 @@
         'ytdAchvPct',
         'ytdPerDayStore',
         'mtdNewMember',
+        'mtdPerDayStore',
         'mtdSalesContrib'
       ]);
       const sortCol = state.tableSort.col || 'ytdTotalNew';
@@ -2170,11 +2209,14 @@
       const size = state.pagination.pageSize;
       const totalPages = Math.max(1, Math.ceil(total / size));
 
-      // Hitung range dinamis New/Hr/Tk dari data yang tampil/terfilter agar gradasi Merah -> Kuning -> Hijau proporsional
-      const paceValues = enrichedStores.map(d => toNum(d.ytdPerDayStore));
-      const minPace = paceValues.length > 0 ? Math.min(...paceValues) : 0;
-      const maxPace = paceValues.length > 0 ? Math.max(...paceValues) : 0;
-      const paceSpan = maxPace - minPace;
+      // Hitung range dinamis New/Hr/Tk YTD & New/Hr/Tk MTD untuk gradasi Merah -> Kuning -> Hijau
+      const ytdPaceValues = enrichedStores.map(d => toNum(d.ytdPerDayStore));
+      const minYtdPace = ytdPaceValues.length > 0 ? Math.min(...ytdPaceValues) : 0;
+      const maxYtdPace = ytdPaceValues.length > 0 ? Math.max(...ytdPaceValues) : 0;
+
+      const mtdPaceValues = enrichedStores.map(d => toNum(d.mtdPerDayStore));
+      const minMtdPace = mtdPaceValues.length > 0 ? Math.min(...mtdPaceValues) : 0;
+      const maxMtdPace = mtdPaceValues.length > 0 ? Math.max(...mtdPaceValues) : 0;
 
       if (state.pagination.page > totalPages) state.pagination.page = totalPages;
       const page = state.pagination.page;
@@ -2189,59 +2231,46 @@
           const s = item.raw;
           const yTotal = item.ytdTotalNew;
           const yTarget = item.ytdTarget;
-          const achvPct = item.ytdAchvPct;
           const perDayStore = item.ytdPerDayStore;
           const mNew = item.mtdNewMember;
+          const mPerDayStore = item.mtdPerDayStore;
           const salesContrib = item.mtdSalesContrib;
 
-          // Normalisasi posisi nilai pada range [minPace..maxPace] menjadi ratio 0 (terendah/merah) -> 1 (tertinggi/hijau)
-          const ratio = paceSpan > 0 ? Math.min(1, Math.max(0, (perDayStore - minPace) / paceSpan)) : (perDayStore > 0 ? 1 : 0);
-          // Lebar bar minimum 12% jika ada nilai positif agar tetap terlihat jelas
-          const barWidthPct = perDayStore <= 0 ? 0 : Math.max(12, Math.min(100, ratio * 100));
-
-          // Interpolasi warna Merah (0.0) -> Kuning (0.5) -> Hijau (1.0) dengan transparansi terjaga
-          let rCol, gCol, bCol, textHex;
-          if (ratio < 0.5) {
-            const t = ratio / 0.5;
-            rCol = Math.round(220 + (234 - 220) * t);
-            gCol = Math.round(38 + (179 - 38) * t);
-            bCol = Math.round(38 + (8 - 38) * t);
-            textHex = ratio < 0.25 ? '#991B1B' : '#854D0E';
-          } else {
-            const t = (ratio - 0.5) / 0.5;
-            rCol = Math.round(234 + (22 - 234) * t);
-            gCol = Math.round(179 + (163 - 179) * t);
-            bCol = Math.round(8 + (74 - 8) * t);
-            textHex = '#166534';
-          }
-
-          // Semakin rendah semakin merah pekat transparan (alpha ~0.46), semakin tinggi semakin hijau kuat transparan (alpha ~0.46)
-          const fillAlpha = (0.28 + Math.abs(ratio - 0.5) * 0.36).toFixed(2);
-          const barBgColor = `rgba(${rCol}, ${gCol}, ${bCol}, ${fillAlpha})`;
-          const barBorderColor = `rgba(${rCol}, ${gCol}, ${bCol}, 0.65)`;
+          const ytdBar = buildGradientBarStyle(perDayStore, minYtdPace, maxYtdPace);
+          const mtdBar = buildGradientBarStyle(mPerDayStore, minMtdPace, maxMtdPace);
 
           return `
             <tr class="hover:bg-indigo-50/35 transition">
-              <td class="py-2.5 px-2 sm:px-3 font-extrabold text-brand-indigo break-words">${escapeHtml(s.kdStore)}</td>
-              <td class="py-2.5 px-2 sm:px-3 font-semibold text-slate-800 break-words">${escapeHtml(s.namaStore)}</td>
-              <td class="py-2.5 px-2 sm:px-3 text-slate-600 break-words">${escapeHtml(s.ac)}</td>
-              <td class="py-2.5 px-2 sm:px-3 text-slate-600 break-words">${escapeHtml(s.am)}</td>
-              <td class="py-2.5 px-2 sm:px-3 text-right font-bold tabular-nums">${formatNumber(yTotal)}</td>
-              <td class="py-2.5 px-2 sm:px-3 text-right tabular-nums text-slate-500">${formatNumber(yTarget)}</td>
-              <td class="py-2.5 px-2 sm:px-3 text-right font-bold tabular-nums ${achvPct >= 100 ? 'text-emerald-600' : 'text-indigo-700'}">${formatPct(achvPct)}</td>
-              <td class="py-2 px-1.5 sm:px-2 align-middle">
-                <div class="relative w-full h-6 rounded-md bg-slate-100/80 overflow-hidden flex items-center justify-end px-1.5 border border-slate-200/60" title="New/Hr/Tk: ${formatDecimal(perDayStore)} (Range: ${formatDecimal(minPace)} - ${formatDecimal(maxPace)})">
+              <td class="py-2.5 px-1.5 font-extrabold text-brand-indigo break-words leading-snug">${escapeHtml(s.kdStore)}</td>
+              <td class="py-2.5 px-1.5 font-semibold text-slate-800 break-words leading-snug">${escapeHtml(s.namaStore)}</td>
+              <td class="py-2.5 px-1.5 text-slate-600 break-words leading-snug">${escapeHtml(s.ac)}</td>
+              <td class="py-2.5 px-1.5 text-slate-600 break-words leading-snug">${escapeHtml(s.am)}</td>
+              <td class="py-2.5 px-1.5 text-right font-bold tabular-nums">${formatNumber(yTotal)}</td>
+              <td class="py-2.5 px-1.5 text-right tabular-nums text-slate-500">${formatNumber(yTarget)}</td>
+              <td class="py-2 px-1 align-middle">
+                <div class="relative w-full h-6 rounded-md bg-slate-100/80 overflow-hidden flex items-center justify-end px-1.5 border border-slate-200/60" title="New/Hr/Tk YTD: ${formatDecimal(perDayStore)} (Range: ${formatDecimal(minYtdPace)} - ${formatDecimal(maxYtdPace)})">
                   <div
                     class="h-full rounded-l-md transition-all duration-300"
-                    style="position: absolute; left: 0; top: 0; width: ${barWidthPct.toFixed(1)}%; background-color: ${barBgColor}; border-right: 1.5px solid ${barBorderColor};"
+                    style="position: absolute; left: 0; top: 0; width: ${ytdBar.barWidthPct.toFixed(1)}%; background-color: ${ytdBar.barBgColor}; border-right: 1.5px solid ${ytdBar.barBorderColor};"
                   ></div>
-                  <span class="relative z-10 font-extrabold tabular-nums text-[11px] sm:text-xs" style="color: ${textHex};">
+                  <span class="relative z-10 font-extrabold tabular-nums text-[11px]" style="color: ${ytdBar.textHex};">
                     ${formatDecimal(perDayStore)}
                   </span>
                 </div>
               </td>
-              <td class="py-2.5 px-2 sm:px-3 text-right font-bold tabular-nums text-amber-700">${formatNumber(mNew)}</td>
-              <td class="py-2.5 px-2 sm:px-3 text-right font-bold tabular-nums text-brand-rose">${formatPct(salesContrib)}</td>
+              <td class="py-2.5 px-1.5 text-right font-bold tabular-nums text-amber-700">${formatNumber(mNew)}</td>
+              <td class="py-2 px-1 align-middle">
+                <div class="relative w-full h-6 rounded-md bg-slate-100/80 overflow-hidden flex items-center justify-end px-1.5 border border-slate-200/60" title="New MTD/HR/Tko (D÷C): ${formatDecimal(mPerDayStore)} (Range: ${formatDecimal(minMtdPace)} - ${formatDecimal(maxMtdPace)})">
+                  <div
+                    class="h-full rounded-l-md transition-all duration-300"
+                    style="position: absolute; left: 0; top: 0; width: ${mtdBar.barWidthPct.toFixed(1)}%; background-color: ${mtdBar.barBgColor}; border-right: 1.5px solid ${mtdBar.barBorderColor};"
+                  ></div>
+                  <span class="relative z-10 font-extrabold tabular-nums text-[11px]" style="color: ${mtdBar.textHex};">
+                    ${formatDecimal(mPerDayStore)}
+                  </span>
+                </div>
+              </td>
+              <td class="py-2.5 px-1.5 text-right font-bold tabular-nums text-brand-rose">${formatPct(salesContrib)}</td>
             </tr>
           `;
         }).join('');
