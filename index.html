@@ -2170,6 +2170,12 @@
       const size = state.pagination.pageSize;
       const totalPages = Math.max(1, Math.ceil(total / size));
 
+      // Hitung range dinamis New/Hr/Tk dari data yang tampil/terfilter agar gradasi Merah -> Kuning -> Hijau proporsional
+      const paceValues = enrichedStores.map(d => toNum(d.ytdPerDayStore));
+      const minPace = paceValues.length > 0 ? Math.min(...paceValues) : 0;
+      const maxPace = paceValues.length > 0 ? Math.max(...paceValues) : 0;
+      const paceSpan = maxPace - minPace;
+
       if (state.pagination.page > totalPages) state.pagination.page = totalPages;
       const page = state.pagination.page;
       const startIdx = (page - 1) * size;
@@ -2188,6 +2194,32 @@
           const mNew = item.mtdNewMember;
           const salesContrib = item.mtdSalesContrib;
 
+          // Normalisasi posisi nilai pada range [minPace..maxPace] menjadi ratio 0 (terendah/merah) -> 1 (tertinggi/hijau)
+          const ratio = paceSpan > 0 ? Math.min(1, Math.max(0, (perDayStore - minPace) / paceSpan)) : (perDayStore > 0 ? 1 : 0);
+          // Lebar bar minimum 12% jika ada nilai positif agar tetap terlihat jelas
+          const barWidthPct = perDayStore <= 0 ? 0 : Math.max(12, Math.min(100, ratio * 100));
+
+          // Interpolasi warna Merah (0.0) -> Kuning (0.5) -> Hijau (1.0) dengan transparansi terjaga
+          let rCol, gCol, bCol, textHex;
+          if (ratio < 0.5) {
+            const t = ratio / 0.5;
+            rCol = Math.round(220 + (234 - 220) * t);
+            gCol = Math.round(38 + (179 - 38) * t);
+            bCol = Math.round(38 + (8 - 38) * t);
+            textHex = ratio < 0.25 ? '#991B1B' : '#854D0E';
+          } else {
+            const t = (ratio - 0.5) / 0.5;
+            rCol = Math.round(234 + (22 - 234) * t);
+            gCol = Math.round(179 + (163 - 179) * t);
+            bCol = Math.round(8 + (74 - 8) * t);
+            textHex = '#166534';
+          }
+
+          // Semakin rendah semakin merah pekat transparan (alpha ~0.46), semakin tinggi semakin hijau kuat transparan (alpha ~0.46)
+          const fillAlpha = (0.28 + Math.abs(ratio - 0.5) * 0.36).toFixed(2);
+          const barBgColor = `rgba(${rCol}, ${gCol}, ${bCol}, ${fillAlpha})`;
+          const barBorderColor = `rgba(${rCol}, ${gCol}, ${bCol}, 0.65)`;
+
           return `
             <tr class="hover:bg-indigo-50/35 transition">
               <td class="py-2.5 px-2 sm:px-3 font-extrabold text-brand-indigo break-words">${escapeHtml(s.kdStore)}</td>
@@ -2197,7 +2229,17 @@
               <td class="py-2.5 px-2 sm:px-3 text-right font-bold tabular-nums">${formatNumber(yTotal)}</td>
               <td class="py-2.5 px-2 sm:px-3 text-right tabular-nums text-slate-500">${formatNumber(yTarget)}</td>
               <td class="py-2.5 px-2 sm:px-3 text-right font-bold tabular-nums ${achvPct >= 100 ? 'text-emerald-600' : 'text-indigo-700'}">${formatPct(achvPct)}</td>
-              <td class="py-2.5 px-2 sm:px-3 text-right font-bold tabular-nums text-brand-teal">${formatDecimal(perDayStore)}</td>
+              <td class="py-2 px-1.5 sm:px-2 align-middle">
+                <div class="relative w-full h-6 rounded-md bg-slate-100/80 overflow-hidden flex items-center justify-end px-1.5 border border-slate-200/60" title="New/Hr/Tk: ${formatDecimal(perDayStore)} (Range: ${formatDecimal(minPace)} - ${formatDecimal(maxPace)})">
+                  <div
+                    class="h-full rounded-l-md transition-all duration-300"
+                    style="position: absolute; left: 0; top: 0; width: ${barWidthPct.toFixed(1)}%; background-color: ${barBgColor}; border-right: 1.5px solid ${barBorderColor};"
+                  ></div>
+                  <span class="relative z-10 font-extrabold tabular-nums text-[11px] sm:text-xs" style="color: ${textHex};">
+                    ${formatDecimal(perDayStore)}
+                  </span>
+                </div>
+              </td>
               <td class="py-2.5 px-2 sm:px-3 text-right font-bold tabular-nums text-amber-700">${formatNumber(mNew)}</td>
               <td class="py-2.5 px-2 sm:px-3 text-right font-bold tabular-nums text-brand-rose">${formatPct(salesContrib)}</td>
             </tr>
