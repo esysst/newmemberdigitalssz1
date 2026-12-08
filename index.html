@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Monitoring Program New Member</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              indigo: '#4F46E5',
+              violet: '#7C3AED',
+              teal: '#0D9488',
+              rose: '#E11D48',
+              amber: '#D97706'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(15, 23, 42, 0.10)',
+            glow: '0 18px 40px -15px rgba(79, 70, 229, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F4F7FB;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+    }
+    .sidebar-drawer {
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN LOGIN (OTOMATIS AUTO-FILL NAMA SAAT NIK TERVERIFIKASI)       -->
+  <!-- ===================================================================== -->
+  <section id="loginSection" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-indigo-950 via-indigo-900 to-teal-900 relative overflow-hidden">
+    <!-- Elemen dekoratif visual -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-indigo-500/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-teal-400/20 blur-3xl"></div>
+
+    <div class="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20">
+      <!-- Panel Kiri: Visual & Ilustrasi Hidup -->
+      <div class="lg:col-span-6 bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-600 p-7 sm:p-10 text-white flex flex-col justify-between relative">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            Retail Analytics • Program New Member
+          </span>
+          <h1 class="mt-5 text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">
+            Monitoring Program New Member Terintegrasi
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-indigo-100 leading-relaxed">
+            Pantau pencapaian YTD &amp; MTD, kontribusi sales member, serta performa per AM dan per AC secara real-time di berbagai perangkat.
+          </p>
+        </div>
+
+        <!-- Ilustrasi SVG Modern -->
+        <div class="my-6 flex items-center justify-center">
+          <svg class="w-full max-w-xs h-auto drop-shadow-lg" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi Pertumbuhan Member">
+            <rect x="12" y="14" width="296" height="152" rx="20" fill="white" fill-opacity="0.12" stroke="white" stroke-opacity="0.25" />
+            <rect x="34" y="102" width="28" height="42" rx="7" fill="#A5F3FC" />
+            <rect x="76" y="78" width="28" height="66" rx="7" fill="#67E8F9" />
+            <rect x="118" y="54" width="28" height="90" rx="7" fill="#FDE68A" />
+            <rect x="160" y="38" width="28" height="106" rx="7" fill="#FFFFFF" />
+            <path d="M48 92L90 66L132 46L174 28L235 42L276 24" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="174" cy="28" r="6" fill="#34D399" stroke="#FFFFFF" stroke-width="2" />
+            <circle cx="276" cy="24" r="6" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2" />
+            <rect x="205" y="64" width="88" height="78" rx="14" fill="#0F172A" fill-opacity="0.32" stroke="white" stroke-opacity="0.2" />
+            <text x="249" y="92" text-anchor="middle" fill="#E2E8F0" font-size="10" font-weight="700">MEMBER PACE</text>
+            <text x="249" y="114" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">YTD &amp; MTD</text>
+            <text x="249" y="131" text-anchor="middle" fill="#6EE7B7" font-size="10" font-weight="700">LIVE SYNC</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
+          <div class="rounded-2xl bg-white/10 p-2.5 backdrop-blur-sm">
+            <p class="font-extrabold text-sm sm:text-base">211 Toko</p>
+            <p class="text-indigo-100 text-[11px]">Master Terkunci</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-2.5 backdrop-blur-sm">
+            <p class="font-extrabold text-sm sm:text-base">YTD &amp; MTD</p>
+            <p class="text-indigo-100 text-[11px]">Analisa Lengkap</p>
+          </div>
+          <div class="rounded-2xl bg-white/10 p-2.5 backdrop-blur-sm">
+            <p class="font-extrabold text-sm sm:text-base">Multi-Device</p>
+            <p class="text-indigo-100 text-[11px]">HP • Tab • PC</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Kanan: Form Login NIK + Auto Nama + Password -->
+      <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-center">
+        <div class="mb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-indigo">Portal Analisa Ritel</p>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900">Masuk Dashboard</h2>
+          <p class="mt-1.5 text-sm text-slate-500">
+            Ketik <span class="font-semibold text-slate-700">NIK</span> Anda untuk menampilkan <span class="font-semibold text-slate-700">Nama</span> secara otomatis, lalu masukkan Password.
+          </p>
+        </div>
+
+        <form id="loginForm" class="space-y-4" novalidate>
+          <!-- Input NIK -->
+          <div>
+            <label for="nikInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              NIK Karyawan
+            </label>
+            <div class="relative">
+              <input
+                id="nikInput"
+                type="text"
+                inputmode="numeric"
+                autocomplete="username"
+                placeholder="Contoh: 0214034286"
+                class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-brand-indigo focus:ring-4 focus:ring-indigo-500/15 outline-none transition"
+                required
+              />
+              <span id="nikStatusBadge" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+            </div>
+            <p id="nikHelperText" class="mt-1 text-xs text-slate-500">Nama akan muncul otomatis setelah NIK diverifikasi.</p>
+          </div>
+
+          <!-- Input Nama Otomatis -->
+          <div>
+            <label for="namaAutoInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Nama Terverifikasi (Otomatis)
+            </label>
+            <input
+              id="namaAutoInput"
+              type="text"
+              readonly
+              placeholder="Menunggu verifikasi NIK..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-indigo-50/60 text-indigo-950 font-bold placeholder-slate-400 cursor-not-allowed outline-none"
+            />
+          </div>
+
+          <!-- Input Password -->
+          <div>
+            <label for="passInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Password (Kolom PASS)
+            </label>
+            <div class="relative">
+              <input
+                id="passInput"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Masukkan password Anda"
+                class="w-full px-4 py-3 pr-12 rounded-xl border border-slate-200 bg-slate-50/70 text-slate-900 font-semibold placeholder-slate-400 focus:bg-white focus:border-brand-indigo focus:ring-4 focus:ring-indigo-500/15 outline-none transition"
+                required
+              />
+              <button
+                type="button"
+                id="togglePassBtn"
+                aria-label="Tampilkan atau sembunyikan password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition"
+              >
+                <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pesan Alert Login -->
+          <div id="loginAlert" class="hidden rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border"></div>
+
+          <!-- Tombol Masuk -->
+          <button
+            id="loginSubmitBtn"
+            type="submit"
+            class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-brand-indigo via-brand-violet to-brand-teal text-white font-bold text-sm shadow-glow hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span id="loginBtnText">Masuk ke Dashboard</span>
+            <svg id="loginSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN DASHBOARD UTAMA                                               -->
+  <!-- ===================================================================== -->
+  <div id="dashboardSection" class="hidden min-h-screen flex flex-col">
+    <!-- Backdrop Drawer Menu Garis Tiga -->
+    <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/45 backdrop-blur-xs hidden transition-opacity"></div>
+
+    <!-- Drawer Navigasi 3 Menu (Garis Tiga Kiri Atas) -->
+    <aside id="navDrawer" class="sidebar-drawer fixed top-0 left-0 z-50 h-full w-72 sm:w-80 bg-white shadow-2xl border-r border-slate-100 -translate-x-full flex flex-col justify-between">
+      <div>
+        <div class="p-5 bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 text-white flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Navigasi Dashboard</p>
+            <h2 class="text-lg font-extrabold tracking-tight">Menu Monitoring</h2>
+          </div>
+          <button id="closeDrawerBtn" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition cursor-pointer" aria-label="Tutup Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="p-4 space-y-2" aria-label="Menu Utama">
+          <button
+            type="button"
+            data-menu="overview"
+            class="menu-nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-bold text-sm transition cursor-pointer bg-indigo-50 text-brand-indigo border border-indigo-200/80"
+          >
+            <span class="w-9 h-9 rounded-xl bg-brand-indigo text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+            </span>
+            <div>
+              <div>1. Rekapan Keseluruhan</div>
+              <div class="text-[11px] font-medium text-slate-500">Ringkasan YTD &amp; MTD + AM/AC</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-menu="ytd"
+            class="menu-nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-bold text-sm text-slate-700 hover:bg-slate-50 transition cursor-pointer border border-transparent"
+          >
+            <span class="w-9 h-9 rounded-xl bg-teal-50 text-brand-teal flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </span>
+            <div>
+              <div>2. Menu Member YTD</div>
+              <div class="text-[11px] font-medium text-slate-500">Rekap Per AM &amp; Per AC (YTD)</div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-menu="mtd"
+            class="menu-nav-btn w-full flex items-center gap-3.5 px-4 py-3.5 rounded-2xl text-left font-bold text-sm text-slate-700 hover:bg-slate-50 transition cursor-pointer border border-transparent"
+          >
+            <span class="w-9 h-9 rounded-xl bg-rose-50 text-brand-rose flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </span>
+            <div>
+              <div>3. Menu Member MTD</div>
+              <div class="text-[11px] font-medium text-slate-500">Rekap Per AM &amp; Per AC (MTD)</div>
+            </div>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Info User & Logout -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50/70">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-indigo to-brand-teal text-white font-extrabold flex items-center justify-center text-sm shrink-0" id="drawerUserInitial">
+            U
+          </div>
+          <div class="min-w-0">
+            <p id="drawerUserName" class="text-sm font-extrabold text-slate-900 truncate">User</p>
+            <p id="drawerUserNik" class="text-xs text-slate-500 truncate">NIK: -</p>
+          </div>
+        </div>
+        <button
+          id="logoutBtn"
+          type="button"
+          class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Keluar / Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Top Header -->
+    <header class="glass-header sticky top-0 z-30 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Tombol Garis Tiga Kiri Atas -->
+          <button
+            id="openDrawerBtn"
+            type="button"
+            aria-label="Buka Menu Navigasi"
+            class="p-2.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-800 hover:text-brand-indigo transition cursor-pointer shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="activeMenuTitle" class="text-base sm:text-lg font-extrabold text-slate-900 truncate">
+                Rekapan Keseluruhan
+              </span>
+              <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-brand-indigo">
+                Master STRUKTUR
+              </span>
+            </div>
+            <p id="periodMetaText" class="text-[11px] sm:text-xs text-slate-500 truncate">
+              Memuat periode YTD &amp; MTD...
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            id="refreshDataBtn"
+            type="button"
+            title="Sinkronkan ulang data terbaru dari Spreadsheet"
+            class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-brand-indigo font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+          >
+            <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden sm:inline">Refresh Data</span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200">
+            <div class="text-right">
+              <p id="headerUserName" class="text-xs font-bold text-slate-800 leading-none">User</p>
+              <p id="headerUserNik" class="text-[11px] text-slate-500 mt-0.5 leading-none">-</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <!-- Banner Visual & Filter Bar Global (AM, AC, Pencarian Toko) -->
+      <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-soft border border-slate-100 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-teal-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Filter Struktur &amp; Pencarian Toko</h2>
+              <p class="text-xs text-slate-500">
+                Menampilkan <span id="filteredStoreCountBadge" class="font-extrabold text-brand-indigo">0</span> toko dari master struktur
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <span id="cacheStatusText" class="px-2.5 py-1 rounded-lg bg-slate-100 font-medium">Status: Siap</span>
+            <button
+              id="resetFilterBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 font-bold text-slate-700 transition cursor-pointer"
+            >
+              Reset Filter
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+          <!-- Dropdown AM -->
+          <div class="lg:col-span-3">
+            <label for="amFilterSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Filter Area Manager (AM)
+            </label>
+            <select
+              id="amFilterSelect"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-slate-800 focus:bg-white focus:border-brand-indigo focus:ring-4 focus:ring-indigo-500/10 outline-none transition cursor-pointer"
+            >
+              <option value="ALL">Semua AM</option>
+            </select>
+          </div>
+
+          <!-- Dropdown AC -->
+          <div class="lg:col-span-3">
+            <label for="acFilterSelect" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Filter Area Coordinator (AC)
+            </label>
+            <select
+              id="acFilterSelect"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-semibold text-slate-800 focus:bg-white focus:border-brand-indigo focus:ring-4 focus:ring-indigo-500/10 outline-none transition cursor-pointer"
+            >
+              <option value="ALL">Semua AC</option>
+            </select>
+          </div>
+
+          <!-- Pencarian Nama Toko / Kode Toko -->
+          <div class="lg:col-span-6">
+            <label for="storeSearchInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+              Cari Inisial Nama Toko atau Kode Toko
+            </label>
+            <div class="relative">
+              <input
+                id="storeSearchInput"
+                type="text"
+                placeholder="Ketik kode toko (misal: SK88, AK29) atau nama toko (misal: KEMAKMURAN, BULI)..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-medium text-slate-800 placeholder-slate-400 focus:bg-white focus:border-brand-indigo focus:ring-4 focus:ring-indigo-500/10 outline-none transition"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: REKAPAN KESELURUHAN (YTD & MTD)                             -->
+      <!-- =================================================================== -->
+      <div id="viewOverview" class="menu-view space-y-6">
+        <!-- Ringkasan KPI YTD -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-brand-indigo"></span>
+              Rekapan Keseluruhan — Sheet MEMBER YTD
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-brand-indigo">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total New Member YTD (Col H)</p>
+              <p id="ovYtdTotalMember" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
+              <p id="ovYtdTargetInfo" class="mt-1.5 text-xs font-semibold text-indigo-600">Target (Col J): 0</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-emerald-500">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Achievement YTD (H / J)</p>
+              <p id="ovYtdAchv" class="mt-2 text-2xl sm:text-3xl font-extrabold text-emerald-600">0.00%</p>
+              <p class="mt-1.5 text-xs text-slate-500">Total New Member ÷ Target</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-brand-teal">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">New Member / Hari / Toko</p>
+              <p id="ovYtdPerDayStore" class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-teal">0.00</p>
+              <p id="ovYtdHkInfo" class="mt-1.5 text-xs text-slate-500">Total New Member (H) ÷ Total HK (I)</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-violet-500">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Breakdown MK &amp; WA YTD</p>
+              <div class="mt-2 space-y-1 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-600 font-medium">Member Midikriing (Col E):</span>
+                  <span id="ovYtdMidiKriing" class="font-extrabold text-violet-700 tabular-nums">0</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-600 font-medium">New Member WA (Col F):</span>
+                  <span id="ovYtdDaftarWa" class="font-extrabold text-indigo-700 tabular-nums">0</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-slate-600 font-medium">Migrasi WA ke MK (Col G):</span>
+                  <span id="ovYtdWaMigrasi" class="font-extrabold text-teal-700 tabular-nums">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan KPI MTD -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-6 rounded-full bg-amber-500"></span>
+              Rekapan Keseluruhan — Sheet MEMBER MTD
+            </h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-amber-500">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">New Member MTD (Col D)</p>
+              <p id="ovMtdNewMember" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">0</p>
+              <p class="mt-1.5 text-xs text-slate-500">Akumulasi bulan berjalan</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-brand-rose">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Kontribusi Sales Member (F/E)</p>
+              <p id="ovMtdSalesContrib" class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-rose">0.00%</p>
+              <p class="mt-1.5 text-xs text-slate-500">Sales Member ÷ Sales All</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-sky-500">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">New Member / Toko / Hari</p>
+                <span id="ovMtdPaceStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200">
+                  &lt; 1.00
+                </span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between gap-2">
+                <p id="ovMtdPerStorePerDay" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">0.00</p>
+                <span id="ovMtdVsTargetText" class="text-[11px] font-bold text-slate-500 tabular-nums">0.0% vs Target 2</span>
+              </div>
+              <p class="mt-1 text-[11px] text-slate-500">Col D (New Member) ÷ Col C (HK)</p>
+              <div class="mt-2.5 w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/70">
+                <div
+                  id="ovMtdPaceBar"
+                  class="h-full rounded-full bg-rose-500 transition-all duration-300"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-slate-700">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Sales Member &amp; Sales All MTD</p>
+              <p id="ovMtdSalesMember" class="mt-2 text-xl sm:text-2xl font-extrabold text-sky-700">Rp 0</p>
+              <p id="ovMtdSalesAll" class="mt-1 text-xs font-semibold text-slate-600">Sales All (Col E): Rp 0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grafik Per AM & Per AC pada Rekapan Keseluruhan (YTD & MTD) -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <!-- YTD Per AM -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">YTD Per AM — Achv (%) &amp; New/Hari/Toko</h4>
+                <p class="text-xs text-slate-500">Bar Achievement (%) + Garis New Member/Hari/Toko (H ÷ I)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select class="sort-metric-select px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 text-xs font-bold text-indigo-900 cursor-pointer" data-target="overviewYtdAm">
+                  <option value="ytdAchvPct">Sort By: Achievement YTD (%)</option>
+                  <option value="ytdNewPerDayPerStore">Sort By: New Member / Toko / Hari</option>
+                </select>
+                <select class="sort-select px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" data-target="overviewYtdAm">
+                  <option value="desc">Tertinggi ke Terendah</option>
+                  <option value="asc">Terendah ke Tertinggi</option>
+                </select>
+              </div>
+            </div>
+            <div class="relative h-72 sm:h-80 w-full">
+              <canvas id="chartOverviewYtdAm"></canvas>
+            </div>
+          </div>
+
+          <!-- YTD Per AC -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">YTD Per AC — Achv (%) &amp; New/Hari/Toko</h4>
+                <p class="text-xs text-slate-500">Performa Achievement (%) &amp; New Member/Hari/Toko per AC</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select class="sort-metric-select px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 text-xs font-bold text-indigo-900 cursor-pointer" data-target="overviewYtdAc">
+                  <option value="ytdAchvPct">Sort By: Achievement YTD (%)</option>
+                  <option value="ytdNewPerDayPerStore">Sort By: New Member / Toko / Hari</option>
+                </select>
+                <select class="sort-select px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" data-target="overviewYtdAc">
+                  <option value="desc">Tertinggi ke Terendah</option>
+                  <option value="asc">Terendah ke Tertinggi</option>
+                </select>
+              </div>
+            </div>
+            <div class="relative h-72 sm:h-80 w-full">
+              <canvas id="chartOverviewYtdAc"></canvas>
+            </div>
+          </div>
+
+          <!-- MTD Per AM (Bar New/Hari/Toko + Garis Kontribusi Sales Member %) -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">MTD Per AM — New/Hari/Toko &amp; Sales Member %</h4>
+                <p class="text-xs text-slate-500">Bar: New Member/Hari/Toko (D ÷ C) • Garis: Kontribusi Sales Member % (F ÷ E)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select class="sort-metric-select px-3 py-1.5 rounded-xl border border-teal-200 bg-teal-50/70 text-xs font-bold text-teal-900 cursor-pointer" data-target="overviewMtdAm">
+                  <option value="mtdNewPerStorePerDay">Sort By: New Member / Toko / Hari</option>
+                  <option value="mtdSalesContribPct">Sort By: Kontribusi Sales Member (%)</option>
+                </select>
+                <select class="sort-select px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" data-target="overviewMtdAm">
+                  <option value="desc">Tertinggi ke Terendah</option>
+                  <option value="asc">Terendah ke Tertinggi</option>
+                </select>
+              </div>
+            </div>
+            <div class="relative h-72 sm:h-80 w-full">
+              <canvas id="chartOverviewMtdAm"></canvas>
+            </div>
+          </div>
+
+          <!-- MTD Per AC (Bar New/Hari/Toko + Garis Kontribusi Sales Member %) -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-base font-extrabold text-slate-900">MTD Per AC — New/Hari/Toko &amp; Sales Member %</h4>
+                <p class="text-xs text-slate-500">Bar: New Member/Hari/Toko (D ÷ C) • Garis: Kontribusi Sales Member % (F ÷ E)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select class="sort-metric-select px-3 py-1.5 rounded-xl border border-teal-200 bg-teal-50/70 text-xs font-bold text-teal-900 cursor-pointer" data-target="overviewMtdAc">
+                  <option value="mtdNewPerStorePerDay">Sort By: New Member / Toko / Hari</option>
+                  <option value="mtdSalesContribPct">Sort By: Kontribusi Sales Member (%)</option>
+                </select>
+                <select class="sort-select px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" data-target="overviewMtdAc">
+                  <option value="desc">Tertinggi ke Terendah</option>
+                  <option value="asc">Terendah ke Tertinggi</option>
+                </select>
+              </div>
+            </div>
+            <div class="relative h-72 sm:h-80 w-full">
+              <canvas id="chartOverviewMtdAc"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: MENU MEMBER YTD (REKAP PER AM & PER AC)                     -->
+      <!-- =================================================================== -->
+      <div id="viewYtd" class="menu-view hidden space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
+            <p class="text-xs font-bold uppercase text-slate-500">Total New Member YTD</p>
+            <p id="ytdKpiTotal" class="mt-2 text-2xl font-extrabold text-slate-900">0</p>
+            <p id="ytdKpiTarget" class="mt-1 text-xs text-indigo-600 font-semibold">Target: 0</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
+            <p class="text-xs font-bold uppercase text-slate-500">Achievement YTD (%)</p>
+            <p id="ytdKpiAchv" class="mt-2 text-2xl font-extrabold text-brand-indigo">0.00%</p>
+            <p class="mt-1 text-xs text-slate-500">Kolom H ÷ Kolom J</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
+            <p class="text-xs font-bold uppercase text-slate-500">New Member / Hari / Toko</p>
+            <p id="ytdKpiPerDayStore" class="mt-2 text-2xl font-extrabold text-brand-teal">0.00</p>
+            <p class="mt-1 text-xs text-slate-500">Kolom H ÷ Total HK (I)</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
+            <p class="text-xs font-bold uppercase text-slate-500">Total Hari Kerja (HK YTD)</p>
+            <p id="ytdKpiHk" class="mt-2 text-2xl font-extrabold text-slate-800">0</p>
+            <p class="mt-1 text-xs text-slate-500">Akumulasi HK toko</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <!-- Grafik YTD Per AM -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap YTD Per AM</h4>
+                <p class="text-xs text-slate-500">Bar: Achievement % (H/J) • Garis: New Member/Hari/Toko (H/I)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select class="sort-metric-select px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 text-xs font-bold text-indigo-900 cursor-pointer" data-target="ytdAm">
+                  <option value="ytdAchvPct">Sort By: Achievement YTD (%)</option>
+                  <option value="ytdNewPerDayPerStore">Sort By: New Member / Toko / Hari</option>
+                </select>
+                <select class="sort-select px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" data-target="ytdAm">
+                  <option value="desc">Tertinggi ke Terendah</option>
+                  <option value="asc">Terendah ke Tertinggi</option>
+                </select>
+              </div>
+            </div>
+            <div class="relative h-80 sm:h-96 w-full">
+              <canvas id="chartYtdAm"></canvas>
+            </div>
+          </div>
+
+          <!-- Grafik YTD Per AC -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap YTD Per AC</h4>
+                <p class="text-xs text-slate-500">Bar: Achievement % (H/J) • Garis: New Member/Hari/Toko (H/I)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select class="sort-metric-select px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 text-xs font-bold text-indigo-900 cursor-pointer" data-target="ytdAc">
+                  <option value="ytdAchvPct">Sort By: Achievement YTD (%)</option>
+                  <option value="ytdNewPerDayPerStore">Sort By: New Member / Toko / Hari</option>
+                </select>
+                <select class="sort-select px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" data-target="ytdAc">
+                  <option value="desc">Tertinggi ke Terendah</option>
+                  <option value="asc">Terendah ke Tertinggi</option>
+                </select>
+              </div>
+            </div>
+            <div class="relative h-80 sm:h-96 w-full">
+              <canvas id="chartYtdAc"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: MENU MEMBER MTD (REKAP PER AM & PER AC)                     -->
+      <!-- =================================================================== -->
+      <div id="viewMtd" class="menu-view hidden space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-amber-500">
+            <p class="text-xs font-bold uppercase text-slate-500">Jumlah New Member MTD</p>
+            <p id="mtdKpiNewMember" class="mt-2 text-2xl font-extrabold text-amber-600">0</p>
+            <p class="mt-1 text-xs text-slate-500">Kolom D (NEW MEMBER)</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-rose-500">
+            <p class="text-xs font-bold uppercase text-slate-500">Kontribusi Sales Member</p>
+            <p id="mtdKpiContrib" class="mt-2 text-2xl font-extrabold text-rose-600">0.00%</p>
+            <p class="mt-1 text-xs text-slate-500">Kolom F ÷ Kolom E</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-teal-500">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-bold uppercase text-slate-500">New Member / Toko / Hari</p>
+              <span id="mtdMenuPaceBadge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200">
+                &lt; 1.00
+              </span>
+            </div>
+            <div class="mt-1.5 flex items-baseline justify-between gap-2">
+              <p id="mtdMenuPerStorePerDay" class="text-2xl font-extrabold text-slate-900 tabular-nums">0.00</p>
+              <span id="mtdMenuVsTargetText" class="text-[11px] font-bold text-slate-500 tabular-nums">0.0% vs Target 2</span>
+            </div>
+            <p class="mt-1 text-[11px] text-slate-500">Col D (New Member) ÷ Col C (HK)</p>
+            <div class="mt-2.5 w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/70">
+              <div
+                id="mtdMenuPaceBar"
+                class="h-full rounded-full bg-rose-500 transition-all duration-300"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-indigo-500">
+            <p class="text-xs font-bold uppercase text-slate-500">Total Sales Member (Col F)</p>
+            <p id="mtdKpiSalesMember" class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900">Rp 0</p>
+            <p class="mt-1 text-xs text-slate-500">Penjualan member bulan ini</p>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100 border-l-4 border-l-slate-700">
+            <p class="text-xs font-bold uppercase text-slate-500">Total Sales All (Col E)</p>
+            <p id="mtdKpiSalesAll" class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-700">Rp 0</p>
+            <p class="mt-1 text-xs text-slate-500">Total penjualan seluruh transaksi</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <!-- Grafik MTD Per AM -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap MTD Per AM</h4>
+                <p class="text-xs text-slate-500">Bar: New Member (Col D) &amp; Pace/Hari (D/C) • Garis: Kontribusi Sales Member % (F/E) • Toko Tutup dikecualikan</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select class="sort-metric-select px-3 py-1.5 rounded-xl border border-amber-200 bg-amber-50/70 text-xs font-bold text-amber-900 cursor-pointer" data-target="mtdAm">
+                  <option value="mtdNewMember">Sort By: Jumlah New Member (D)</option>
+                  <option value="mtdSalesContribPct">Sort By: Kontribusi Sales Member (%)</option>
+                  <option value="mtdNewPerStorePerDay">Sort By: New Member / Toko / Hari (D/C)</option>
+                </select>
+                <select class="sort-select px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" data-target="mtdAm">
+                  <option value="desc">Tertinggi ke Terendah</option>
+                  <option value="asc">Terendah ke Tertinggi</option>
+                </select>
+              </div>
+            </div>
+            <div class="relative h-80 sm:h-96 w-full">
+              <canvas id="chartMtdAm"></canvas>
+            </div>
+          </div>
+
+          <!-- Grafik MTD Per AC -->
+          <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-soft border border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h4 class="text-base sm:text-lg font-extrabold text-slate-900">Rekap MTD Per AC</h4>
+                <p class="text-xs text-slate-500">Bar: New Member (Col D) &amp; Pace/Hari (D/C) • Garis: Kontribusi Sales Member % (F/E) • Toko Tutup dikecualikan</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select class="sort-metric-select px-3 py-1.5 rounded-xl border border-amber-200 bg-amber-50/70 text-xs font-bold text-amber-900 cursor-pointer" data-target="mtdAc">
+                  <option value="mtdNewMember">Sort By: Jumlah New Member (D)</option>
+                  <option value="mtdSalesContribPct">Sort By: Kontribusi Sales Member (%)</option>
+                  <option value="mtdNewPerStorePerDay">Sort By: New Member / Toko / Hari (D/C)</option>
+                </select>
+                <select class="sort-select px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer" data-target="mtdAc">
+                  <option value="desc">Tertinggi ke Terendah</option>
+                  <option value="asc">Terendah ke Tertinggi</option>
+                </select>
+              </div>
+            </div>
+            <div class="relative h-80 sm:h-96 w-full">
+              <canvas id="chartMtdAc"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- TABEL DETAIL TOKO TERKUNCI MASTER STRUKTUR                          -->
+      <!-- =================================================================== -->
+      <section class="bg-white rounded-2xl shadow-soft border border-slate-100 overflow-hidden">
+        <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Detail Performa Toko (Terkunci Master STRUKTUR)</h3>
+            <p class="text-xs text-slate-500">Pencarian berdasarkan Kode Toko atau Nama Toko berlaku langsung pada tabel &amp; metrik.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <label for="pageSizeSelect" class="text-slate-500 font-medium">Baris:</label>
+            <select id="pageSizeSelect" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 font-bold text-slate-700 cursor-pointer">
+              <option value="10">10</option>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scroll">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                <th class="py-3.5 px-4 whitespace-nowrap">KD Store</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">Nama Store</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">AC</th>
+                <th class="py-3.5 px-4 whitespace-nowrap">AM</th>
+                <th class="py-3.5 px-4 whitespace-nowrap text-right">YTD New (H)</th>
+                <th class="py-3.5 px-4 whitespace-nowrap text-right">YTD Target (J)</th>
+                <th class="py-3.5 px-4 whitespace-nowrap text-right">Achv YTD</th>
+                <th class="py-3.5 px-4 whitespace-nowrap text-right">New/Hari/Toko</th>
+                <th class="py-3.5 px-4 whitespace-nowrap text-right">MTD New (D)</th>
+                <th class="py-3.5 px-4 whitespace-nowrap text-right">Sales Contrib</th>
+              </tr>
+            </thead>
+            <tbody id="storeTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-700">
+              <tr>
+                <td colspan="10" class="py-8 text-center text-slate-400">Belum ada data ditampilkan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="p-4 bg-slate-50/60 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+          <span id="tablePaginationInfo">Menampilkan 0 - 0 dari 0 data</span>
+          <div class="flex items-center gap-2">
+            <button id="prevPageBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 font-bold disabled:opacity-40 cursor-pointer">
+              Sebelumnya
+            </button>
+            <span id="currentPageLabel" class="font-bold px-2">Hal 1</span>
+            <button id="nextPageBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 font-bold disabled:opacity-40 cursor-pointer">
+              Berikutnya
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIKA APLIKASI FRONT-END (AUTH, API, FILTER, SORT, CHARTS)           -->
+  <!-- ===================================================================== -->
+  <script>
+    if (window.Chart && window.ChartDataLabels) {
+      Chart.register(window.ChartDataLabels);
+    }
+
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxSJzmprY_BSrzFFqQ3RWfaN8WdOW9vXw-B41bR6EmXK6KyJmSYMlcxJ4VwjsWxZuRkbA/exec';
+
+    const state = {
+      user: null,
+      verifiedNikNama: '',
+      rawData: null,
+      activeMenu: 'overview',
+      filters: {
+        am: 'ALL',
+        ac: 'ALL',
+        search: ''
+      },
+      sort: {
+        overviewYtdAm: 'desc',
+        overviewYtdAc: 'desc',
+        overviewMtdAm: 'desc',
+        overviewMtdAc: 'desc',
+        ytdAm: 'desc',
+        ytdAc: 'desc',
+        mtdAm: 'desc',
+        mtdAc: 'desc'
+      },
+      sortMetric: {
+        overviewYtdAm: 'ytdAchvPct',
+        overviewYtdAc: 'ytdAchvPct',
+        overviewMtdAm: 'mtdNewPerStorePerDay',
+        overviewMtdAc: 'mtdNewPerStorePerDay',
+        ytdAm: 'ytdAchvPct',
+        ytdAc: 'ytdAchvPct',
+        mtdAm: 'mtdNewMember',
+        mtdAc: 'mtdNewMember'
+      },
+      pagination: {
+        page: 1,
+        pageSize: 25
+      },
+      charts: {},
+      nikDebounceTimer: null
+    };
+
+    // -----------------------------------------------------------------------
+    // UTILITAS FORMAT & REQUEST API (FETCH + JSONP FALLBACK)
+    // -----------------------------------------------------------------------
+    function toNum(v) {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function formatNumber(v) {
+      return Math.round(toNum(v)).toLocaleString('id-ID');
+    }
+
+    function formatDecimal(v) {
+      return toNum(v).toLocaleString('id-ID', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatPct(v) {
+      return toNum(v).toLocaleString('id-ID', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + '%';
+    }
+
+    function formatRupiah(v) {
+      return 'Rp ' + Math.round(toNum(v)).toLocaleString('id-ID');
+    }
+
+    function jsonpRequest(urlWithParams, timeoutMs = 12000) {
+      return new Promise((resolve, reject) => {
+        const cbName = '__memberApiCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const sep = urlWithParams.indexOf('?') === -1 ? '?' : '&';
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            cleanup();
+            reject(new Error('Waktu tunggu respons server habis.'));
+          }
+        }, timeoutMs);
+
+        window[cbName] = (payload) => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            cleanup();
+            resolve(payload);
+          }
+        };
+
+        script.onerror = () => {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            cleanup();
+            reject(new Error('Gagal memuat skrip dari Google Apps Script.'));
+          }
+        };
+
+        script.src = `${urlWithParams}${sep}callback=${encodeURIComponent(cbName)}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function callBackend(paramsObj = {}) {
+      const qs = new URLSearchParams(paramsObj).toString();
+      const fullUrl = `${API_URL}?${qs}`;
+
+      try {
+        const res = await fetch(fullUrl, { method: 'GET', cache: 'no-store' });
+        if (res.ok) {
+          const text = await res.text();
+          return JSON.parse(text);
+        }
+      } catch (fetchErr) {
+        // Fallback ke JSONP jika CORS/redirect memblokir pembacaan fetch langsung
+      }
+
+      return await jsonpRequest(fullUrl);
+    }
+
+    // -----------------------------------------------------------------------
+    // SISTEM LOGIN: AUTO-FILL NAMA SAAT NIK COCOK + VERIFIKASI PASSWORD
+    // -----------------------------------------------------------------------
+    const nikInput = document.getElementById('nikInput');
+    const namaAutoInput = document.getElementById('namaAutoInput');
+    const passInput = document.getElementById('passInput');
+    const nikStatusBadge = document.getElementById('nikStatusBadge');
+    const nikHelperText = document.getElementById('nikHelperText');
+    const loginAlert = document.getElementById('loginAlert');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const loginBtnText = document.getElementById('loginBtnText');
+    const loginSpinner = document.getElementById('loginSpinner');
+
+    function showLoginAlert(type, message) {
+      loginAlert.classList.remove('hidden', 'bg-rose-50', 'text-rose-700', 'border-rose-200', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+      if (type === 'success') {
+        loginAlert.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+      } else {
+        loginAlert.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-200');
+      }
+      loginAlert.textContent = message;
+    }
+
+    function hideLoginAlert() {
+      loginAlert.classList.add('hidden');
+      loginAlert.textContent = '';
+    }
+
+    function setNikBadge(mode, text) {
+      nikStatusBadge.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-amber-100', 'text-amber-800', 'bg-rose-100', 'text-rose-800');
+      if (mode === 'checking') {
+        nikStatusBadge.classList.add('bg-amber-100', 'text-amber-800');
+      } else if (mode === 'found') {
+        nikStatusBadge.classList.add('bg-emerald-100', 'text-emerald-800');
+      } else if (mode === 'not_found') {
+        nikStatusBadge.classList.add('bg-rose-100', 'text-rose-800');
+      } else {
+        nikStatusBadge.classList.add('hidden');
+        return;
+      }
+      nikStatusBadge.textContent = text;
+    }
+
+    async function verifyNikAuto(nikVal) {
+      const cleanNik = String(nikVal || '').trim();
+      if (!cleanNik) {
+        state.verifiedNikNama = '';
+        namaAutoInput.value = '';
+        setNikBadge('none');
+        nikHelperText.textContent = 'Nama akan muncul otomatis setelah NIK diverifikasi.';
+        return;
+      }
+
+      setNikBadge('checking', 'Mengecek...');
+      nikHelperText.textContent = 'Memverifikasi NIK ke sheet user acount...';
+
+      try {
+        const res = await callBackend({ action: 'checkNik', nik: cleanNik });
+        if (String(nikInput.value || '').trim() !== cleanNik) return;
+
+        if (res && res.status === 'success' && res.found && res.nama) {
+          state.verifiedNikNama = res.nama;
+          namaAutoInput.value = res.nama;
+          setNikBadge('found', 'NIK Cocok');
+          nikHelperText.textContent = 'NIK terverifikasi. Silakan masukkan password Anda.';
+          hideLoginAlert();
+        } else {
+          state.verifiedNikNama = '';
+          namaAutoInput.value = '';
+          setNikBadge('not_found', 'Tidak Cocok');
+          nikHelperText.textContent = 'NIK belum sesuai pada sheet user acount.';
+        }
+      } catch (err) {
+        setNikBadge('not_found', 'Error');
+        nikHelperText.textContent = 'Gagal memeriksa NIK: ' + err.message;
+      }
+    }
+
+    nikInput.addEventListener('input', () => {
+      clearTimeout(state.nikDebounceTimer);
+      const val = nikInput.value.trim();
+      if (!val) {
+        verifyNikAuto('');
+        return;
+      }
+      state.nikDebounceTimer = setTimeout(() => {
+        verifyNikAuto(val);
+      }, 260);
+    });
+
+    document.getElementById('togglePassBtn').addEventListener('click', () => {
+      const isPwd = passInput.type === 'password';
+      passInput.type = isPwd ? 'text' : 'password';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideLoginAlert();
+
+      const nikVal = nikInput.value.trim();
+      const passVal = passInput.value.trim();
+
+      if (!nikVal || !passVal) {
+        showLoginAlert('error', 'Harap isi NIK dan Password terlebih dahulu.');
+        return;
+      }
+
+      loginSubmitBtn.disabled = true;
+      loginBtnText.textContent = 'Memverifikasi...';
+      loginSpinner.classList.remove('hidden');
+
+      try {
+        const res = await callBackend({ action: 'login', nik: nikVal, pass: passVal });
+        if (res && res.status === 'success' && res.user) {
+          state.user = res.user;
+          namaAutoInput.value = res.user.nama || state.verifiedNikNama;
+          showLoginAlert('success', `Login berhasil. Selamat datang, ${res.user.nama}!`);
+          setTimeout(() => {
+            enterDashboard();
+          }, 300);
+        } else {
+          if (res && res.nama) {
+            namaAutoInput.value = res.nama;
+            setNikBadge('found', 'NIK Cocok');
+          }
+          showLoginAlert('error', (res && res.message) || 'NIK atau Password tidak sesuai.');
+        }
+      } catch (err) {
+        showLoginAlert('error', 'Terjadi kesalahan koneksi saat login: ' + err.message);
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginBtnText.textContent = 'Masuk ke Dashboard';
+        loginSpinner.classList.add('hidden');
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // NAVIGASI DRAWER (GARIS TIGA KIRI ATAS) & 3 MENU UTAMA
+    // -----------------------------------------------------------------------
+    const navDrawer = document.getElementById('navDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+    function openDrawer() {
+      navDrawer.classList.remove('-translate-x-full');
+      drawerBackdrop.classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.add('-translate-x-full');
+      drawerBackdrop.classList.add('hidden');
+    }
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    const MENU_META = {
+      overview: {
+        title: 'Rekapan Keseluruhan',
+        viewId: 'viewOverview'
+      },
+      ytd: {
+        title: 'Menu Member YTD',
+        viewId: 'viewYtd'
+      },
+      mtd: {
+        title: 'Menu Member MTD',
+        viewId: 'viewMtd'
+      }
+    };
+
+    function switchMenu(menuKey) {
+      if (!MENU_META[menuKey]) return;
+      state.activeMenu = menuKey;
+
+      document.getElementById('activeMenuTitle').textContent = MENU_META[menuKey].title;
+
+      document.querySelectorAll('.menu-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(MENU_META[menuKey].viewId).classList.remove('hidden');
+
+      document.querySelectorAll('.menu-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.menu === menuKey;
+        btn.classList.toggle('bg-indigo-50', isActive);
+        btn.classList.toggle('text-brand-indigo', isActive);
+        btn.classList.toggle('border-indigo-200/80', isActive);
+        btn.classList.toggle('text-slate-700', !isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+      });
+
+      closeDrawer();
+      if (state.rawData) {
+        renderFilteredDashboard();
+      }
+    }
+
+    document.querySelectorAll('.menu-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchMenu(btn.dataset.menu));
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      state.user = null;
+      passInput.value = '';
+      hideLoginAlert();
+      closeDrawer();
+      document.getElementById('dashboardSection').classList.add('hidden');
+      document.getElementById('loginSection').classList.remove('hidden');
+    });
+
+    // -----------------------------------------------------------------------
+    // PEMUATAN DATA & PENGUNCIAN MASTER STRUKTUR
+    // -----------------------------------------------------------------------
+    async function enterDashboard() {
+      const displayName = (state.user && state.user.nama) || 'Analis';
+      const displayNik = (state.user && state.user.nik) || nikInput.value.trim();
+
+      document.getElementById('drawerUserName').textContent = displayName;
+      document.getElementById('drawerUserNik').textContent = 'NIK: ' + displayNik;
+      document.getElementById('drawerUserInitial').textContent = displayName.charAt(0).toUpperCase() || 'U';
+      document.getElementById('headerUserName').textContent = displayName;
+      document.getElementById('headerUserNik').textContent = 'NIK: ' + displayNik;
+
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.remove('hidden');
+
+      await loadDashboardData(false);
+    }
+
+    async function loadDashboardData(forceRefresh = false) {
+      const refreshIcon = document.getElementById('refreshIcon');
+      const cacheStatusText = document.getElementById('cacheStatusText');
+      refreshIcon.classList.add('animate-spin');
+      cacheStatusText.textContent = forceRefresh ? 'Menyinkronkan ulang...' : 'Memuat data...';
+
+      try {
+        const res = await callBackend({
+          action: 'getData',
+          refresh: forceRefresh ? 'true' : 'false'
+        });
+
+        if (!res || res.status !== 'success' || !Array.isArray(res.stores)) {
+          throw new Error((res && res.message) || 'Format data backend tidak valid.');
+        }
+
+        state.rawData = res;
+        populateFilterDropdowns(res.filters || {});
+        updatePeriodBanner(res.meta || {});
+        cacheStatusText.textContent = res.fromCache ? 'Cache Aktif (Cepat)' : 'Data Terbaru';
+        renderFilteredDashboard();
+      } catch (err) {
+        cacheStatusText.textContent = 'Gagal memuat: ' + err.message;
+      } finally {
+        refreshIcon.classList.remove('animate-spin');
+      }
+    }
+
+    function updatePeriodBanner(meta) {
+      const ytdStart = meta.ytdPeriod?.start || '-';
+      const ytdEnd = meta.ytdPeriod?.end || '-';
+      const mtdStart = meta.mtdPeriod?.start || '-';
+      const mtdEnd = meta.mtdPeriod?.end || '-';
+      document.getElementById('periodMetaText').textContent =
+        `Periode YTD: ${ytdStart} s/d ${ytdEnd} • Periode MTD: ${mtdStart} s/d ${mtdEnd}`;
+    }
+
+    function populateFilterDropdowns(filters) {
+      const amSelect = document.getElementById('amFilterSelect');
+      const acSelect = document.getElementById('acFilterSelect');
+      const amList = Array.isArray(filters.amList) ? filters.amList : [];
+      const acList = Array.isArray(filters.acList) ? filters.acList : [];
+
+      amSelect.innerHTML = '<option value="ALL">Semua AM</option>' +
+        amList.map(am => `<option value="${escapeHtml(am)}">${escapeHtml(am)}</option>`).join('');
+
+      acSelect.innerHTML = '<option value="ALL">Semua AC</option>' +
+        acList.map(ac => `<option value="${escapeHtml(ac)}">${escapeHtml(ac)}</option>`).join('');
+    }
+
+    function syncAcOptionsBySelectedAm() {
+      if (!state.rawData || !state.rawData.filters) return;
+      const acSelect = document.getElementById('acFilterSelect');
+      const hierarchy = state.rawData.filters.hierarchy || {};
+      const allAc = state.rawData.filters.acList || [];
+
+      const allowedAc = state.filters.am === 'ALL'
+        ? allAc
+        : (hierarchy[state.filters.am] || []);
+
+      acSelect.innerHTML = '<option value="ALL">Semua AC</option>' +
+        allowedAc.map(ac => `<option value="${escapeHtml(ac)}">${escapeHtml(ac)}</option>`).join('');
+
+      if (state.filters.ac !== 'ALL' && !allowedAc.includes(state.filters.ac)) {
+        state.filters.ac = 'ALL';
+      }
+      acSelect.value = state.filters.ac;
+    }
+
+    // -----------------------------------------------------------------------
+    // FILTERING & PENCARIAN TOKO (KODE TOKO / INISIAL NAMA TOKO)
+    // -----------------------------------------------------------------------
+    function getFilteredStores() {
+      if (!state.rawData || !Array.isArray(state.rawData.stores)) return [];
+      const q = String(state.filters.search || '').trim().toLowerCase();
+
+      return state.rawData.stores.filter(store => {
+        if (state.filters.am !== 'ALL' && store.am !== state.filters.am) return false;
+        if (state.filters.ac !== 'ALL' && store.ac !== state.filters.ac) return false;
+        if (q) {
+          const kd = String(store.kdStore || '').toLowerCase();
+          const nama = String(store.namaStore || '').toLowerCase();
+          const ac = String(store.ac || '').toLowerCase();
+          const am = String(store.am || '').toLowerCase();
+          if (!kd.includes(q) && !nama.includes(q) && !ac.includes(q) && !am.includes(q)) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    document.getElementById('amFilterSelect').addEventListener('change', (e) => {
+      state.filters.am = e.target.value;
+      syncAcOptionsBySelectedAm();
+      state.pagination.page = 1;
+      renderFilteredDashboard();
+    });
+
+    document.getElementById('acFilterSelect').addEventListener('change', (e) => {
+      state.filters.ac = e.target.value;
+      state.pagination.page = 1;
+      renderFilteredDashboard();
+    });
+
+    document.getElementById('storeSearchInput').addEventListener('input', (e) => {
+      state.filters.search = e.target.value;
+      state.pagination.page = 1;
+      renderFilteredDashboard();
+    });
+
+    document.getElementById('resetFilterBtn').addEventListener('click', () => {
+      state.filters.am = 'ALL';
+      state.filters.ac = 'ALL';
+      state.filters.search = '';
+      document.getElementById('amFilterSelect').value = 'ALL';
+      syncAcOptionsBySelectedAm();
+      document.getElementById('storeSearchInput').value = '';
+      state.pagination.page = 1;
+      renderFilteredDashboard();
+    });
+
+    document.getElementById('refreshDataBtn').addEventListener('click', () => {
+      loadDashboardData(true);
+    });
+
+    document.querySelectorAll('.sort-select').forEach(sel => {
+      sel.addEventListener('change', (e) => {
+        const key = e.target.dataset.target;
+        if (key && state.sort.hasOwnProperty(key)) {
+          state.sort[key] = e.target.value;
+          renderFilteredDashboard();
+        }
+      });
+    });
+
+    document.querySelectorAll('.sort-metric-select').forEach(sel => {
+      sel.addEventListener('change', (e) => {
+        const key = e.target.dataset.target;
+        if (key && state.sortMetric.hasOwnProperty(key)) {
+          state.sortMetric[key] = e.target.value;
+          renderFilteredDashboard();
+        }
+      });
+    });
+
+    function isClosedStoreMtd(store) {
+      const jenis = String(store?.jenisToko || '').trim().toLowerCase();
+      const nama = String(store?.namaStore || '').trim().toLowerCase();
+      const mtdHk = toNum(store?.mtd?.hk);
+      return jenis.includes('tutup') || nama.includes('(tutup)') || nama.includes(' toko tutup') || mtdHk <= 0;
+    }
+
+    // -----------------------------------------------------------------------
+    // AGREGASI METRIK YTD & MTD SESUAI KETENTUAN
+    // -----------------------------------------------------------------------
+    function computeGroupMetrics(storeList) {
+      let ytdTotalNew = 0;      // Kolom H
+      let ytdTarget = 0;        // Kolom J
+      let ytdHk = 0;            // Kolom I
+      let ytdMidiKriing = 0;    // Kolom E (New Member Midi Kriing)
+      let ytdDaftarWa = 0;      // Kolom F (Daftar WA)
+      let ytdWaMigrasi = 0;     // Kolom G (WA Migrasi KE MK)
+
+      let mtdNewMember = 0;     // Kolom D
+      let mtdHk = 0;            // Kolom C
+      let mtdSalesAll = 0;      // Kolom E
+      let mtdSalesMember = 0;   // Kolom F
+
+      const storeCount = storeList.length;
+
+      for (let i = 0; i < storeCount; i++) {
+        const s = storeList[i];
+        const y = s.ytd || {};
+        const m = s.mtd || {};
+
+        ytdTotalNew += toNum(y.totalNewMember);
+        ytdTarget += toNum(y.target);
+        ytdHk += toNum(y.hk);
+        ytdMidiKriing += toNum(y.newMemberMidiKriing);
+        ytdDaftarWa += toNum(y.daftarWa);
+        ytdWaMigrasi += toNum(y.waMigrasiKeMk);
+
+        mtdNewMember += toNum(m.newMember);
+        mtdHk += toNum(m.hk);
+        mtdSalesAll += toNum(m.salesAll);
+        mtdSalesMember += toNum(m.salesMember);
+      }
+
+      // Achievement YTD (%) = Kolom H / Kolom J * 100
+      const ytdAchvPct = ytdTarget > 0 ? (ytdTotalNew / ytdTarget) * 100 : 0;
+
+      // New Member / Hari / Toko YTD = Total New Member (Kolom H) / Total HK (Kolom I)
+      const ytdNewPerDayPerStore = ytdHk > 0 ? (ytdTotalNew / ytdHk) : 0;
+
+      // New Member / Toko / Hari MTD = New Member (Kolom D) / HK (Kolom C)
+      const mtdNewPerStorePerDay = mtdHk > 0 ? (mtdNewMember / mtdHk) : 0;
+
+      // Kontribusi Sales Member MTD (%) = Kolom F / Kolom E * 100
+      const mtdSalesContribPct = mtdSalesAll > 0 ? (mtdSalesMember / mtdSalesAll) * 100 : 0;
+
+      return {
+        storeCount,
+        ytdTotalNew,
+        ytdTarget,
+        ytdHk,
+        ytdMidiKriing,
+        ytdDaftarWa,
+        ytdWaMigrasi,
+        ytdAchvPct,
+        ytdNewPerDayPerStore,
+        mtdNewMember,
+        mtdHk,
+        mtdNewPerStorePerDay,
+        mtdSalesAll,
+        mtdSalesMember,
+        mtdSalesContribPct
+      };
+    }
+
+    function aggregateByDimension(storeList, dimKey, sortOrder = 'desc', sortMetric = 'ytdAchvPct') {
+      const groups = {};
+      storeList.forEach(store => {
+        const key = store[dimKey] || 'LAINNYA';
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(store);
+      });
+
+      const rows = Object.keys(groups).map(label => {
+        const metrics = computeGroupMetrics(groups[label]);
+        return {
+          label,
+          ...metrics
+        };
+      });
+
+      rows.sort((a, b) => {
+        const valA = toNum(a[sortMetric]);
+        const valB = toNum(b[sortMetric]);
+        return sortOrder === 'asc' ? valA - valB : valB - valA;
+      });
+
+      return rows;
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDER DASHBOARD TERFILTER
+    // -----------------------------------------------------------------------
+    function renderFilteredDashboard() {
+      const filtered = getFilteredStores();
+      document.getElementById('filteredStoreCountBadge').textContent = formatNumber(filtered.length);
+
+      const overall = computeGroupMetrics(filtered);
+
+      // Update KPI Overview YTD
+      document.getElementById('ovYtdTotalMember').textContent = formatNumber(overall.ytdTotalNew);
+      document.getElementById('ovYtdTargetInfo').textContent = 'Target (Col J): ' + formatNumber(overall.ytdTarget);
+      document.getElementById('ovYtdAchv').textContent = formatPct(overall.ytdAchvPct);
+      document.getElementById('ovYtdPerDayStore').textContent = formatDecimal(overall.ytdNewPerDayPerStore);
+      document.getElementById('ovYtdHkInfo').textContent = 'Total H (' + formatNumber(overall.ytdTotalNew) + ') ÷ Total HK (' + formatNumber(overall.ytdHk) + ')';
+      document.getElementById('ovYtdMidiKriing').textContent = formatNumber(overall.ytdMidiKriing);
+      document.getElementById('ovYtdDaftarWa').textContent = formatNumber(overall.ytdDaftarWa);
+      document.getElementById('ovYtdWaMigrasi').textContent = formatNumber(overall.ytdWaMigrasi);
+
+      // Update KPI Overview MTD + Bar Kecil vs Target 2
+      document.getElementById('ovMtdNewMember').textContent = formatNumber(overall.mtdNewMember);
+      document.getElementById('ovMtdSalesContrib').textContent = formatPct(overall.mtdSalesContribPct);
+      document.getElementById('ovMtdPerStorePerDay').textContent = formatDecimal(overall.mtdNewPerStorePerDay);
+      document.getElementById('ovMtdSalesMember').textContent = formatRupiah(overall.mtdSalesMember);
+      document.getElementById('ovMtdSalesAll').textContent = 'Sales All (Col E): ' + formatRupiah(overall.mtdSalesAll);
+
+      const mtdTargetPace = 2;
+      const paceRatioPct = Math.max(0, (overall.mtdNewPerStorePerDay / mtdTargetPace) * 100);
+      const barWidthPct = Math.min(100, paceRatioPct);
+      const isGreenPace = overall.mtdNewPerStorePerDay >= 1;
+
+      const paceBarEl = document.getElementById('ovMtdPaceBar');
+      const paceBadgeEl = document.getElementById('ovMtdPaceStatusBadge');
+      const paceVsTargetEl = document.getElementById('ovMtdVsTargetText');
+
+      paceBarEl.style.width = barWidthPct.toFixed(1) + '%';
+      paceBarEl.classList.remove('bg-rose-500', 'bg-emerald-500');
+      paceBarEl.classList.add(isGreenPace ? 'bg-emerald-500' : 'bg-rose-500');
+
+      paceBadgeEl.classList.remove('bg-rose-50', 'text-rose-700', 'border-rose-200', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+      if (isGreenPace) {
+        paceBadgeEl.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+        paceBadgeEl.textContent = overall.mtdNewPerStorePerDay >= 1.75 ? 'Mendekati Target 2' : '≥ 1.00 (On Track)';
+      } else {
+        paceBadgeEl.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-200');
+        paceBadgeEl.textContent = '< 1.00 (Kurang)';
+      }
+      paceVsTargetEl.textContent = paceRatioPct.toFixed(1) + '% vs Target 2';
+
+      // Update KPI YTD Menu
+      document.getElementById('ytdKpiTotal').textContent = formatNumber(overall.ytdTotalNew);
+      document.getElementById('ytdKpiTarget').textContent = 'Target (Col J): ' + formatNumber(overall.ytdTarget);
+      document.getElementById('ytdKpiAchv').textContent = formatPct(overall.ytdAchvPct);
+      document.getElementById('ytdKpiPerDayStore').textContent = formatDecimal(overall.ytdNewPerDayPerStore);
+      document.getElementById('ytdKpiHk').textContent = formatNumber(overall.ytdHk);
+
+      // Update KPI MTD Menu
+      document.getElementById('mtdKpiNewMember').textContent = formatNumber(overall.mtdNewMember);
+      document.getElementById('mtdKpiContrib').textContent = formatPct(overall.mtdSalesContribPct);
+      document.getElementById('mtdMenuPerStorePerDay').textContent = formatDecimal(overall.mtdNewPerStorePerDay);
+      document.getElementById('mtdKpiSalesMember').textContent = formatRupiah(overall.mtdSalesMember);
+      document.getElementById('mtdKpiSalesAll').textContent = formatRupiah(overall.mtdSalesAll);
+
+      const menuPaceRatioPct = Math.max(0, (overall.mtdNewPerStorePerDay / mtdTargetPace) * 100);
+      const menuBarWidthPct = Math.min(100, menuPaceRatioPct);
+      const isMenuGreenPace = overall.mtdNewPerStorePerDay >= 1;
+
+      const menuPaceBarEl = document.getElementById('mtdMenuPaceBar');
+      const menuPaceBadgeEl = document.getElementById('mtdMenuPaceBadge');
+      const menuPaceVsTargetEl = document.getElementById('mtdMenuVsTargetText');
+
+      menuPaceBarEl.style.width = menuBarWidthPct.toFixed(1) + '%';
+      menuPaceBarEl.classList.remove('bg-rose-500', 'bg-emerald-500');
+      menuPaceBarEl.classList.add(isMenuGreenPace ? 'bg-emerald-500' : 'bg-rose-500');
+
+      menuPaceBadgeEl.classList.remove('bg-rose-50', 'text-rose-700', 'border-rose-200', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+      if (isMenuGreenPace) {
+        menuPaceBadgeEl.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+        menuPaceBadgeEl.textContent = overall.mtdNewPerStorePerDay >= 1.75 ? 'Mendekati Target 2' : '≥ 1.00 (On Track)';
+      } else {
+        menuPaceBadgeEl.classList.add('bg-rose-50', 'text-rose-700', 'border-rose-200');
+        menuPaceBadgeEl.textContent = '< 1.00 (Kurang)';
+      }
+      menuPaceVsTargetEl.textContent = menuPaceRatioPct.toFixed(1) + '% vs Target 2';
+
+      // Render grafik sesuai menu aktif
+      if (state.activeMenu === 'overview') {
+        renderOverviewCharts(filtered);
+      } else if (state.activeMenu === 'ytd') {
+        renderYtdCharts(filtered);
+      } else if (state.activeMenu === 'mtd') {
+        renderMtdCharts(filtered);
+      }
+
+      renderStoreTable(filtered);
+    }
+
+    // -----------------------------------------------------------------------
+    // GRAFIK KOMBINASI ELEGAN DENGAN LABEL ANGKA & PERSENTASE
+    // -----------------------------------------------------------------------
+    function destroyChartIfExists(chartKey) {
+      if (state.charts[chartKey]) {
+        state.charts[chartKey].destroy();
+        delete state.charts[chartKey];
+      }
+    }
+
+    function buildYtdComboChart(canvasId, chartKey, rows, barLabelText, lineLabelText) {
+      destroyChartIfExists(chartKey);
+      const ctx = document.getElementById(canvasId);
+      if (!ctx) return;
+
+      const labels = rows.map(r => r.label);
+      const barValues = rows.map(r => Number(r.ytdAchvPct.toFixed(2)));
+      const lineValues = rows.map(r => Number(r.ytdNewPerDayPerStore.toFixed(2)));
+
+      const maxBar = Math.max(100, ...barValues) * 1.22;
+      const maxLine = Math.max(1, ...lineValues) * 1.25;
+
+      state.charts[chartKey] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: barLabelText,
+              data: barValues,
+              yAxisID: 'yPct',
+              backgroundColor: 'rgba(99, 102, 241, 0.86)',
+              hoverBackgroundColor: 'rgba(79, 70, 229, 1)',
+              borderColor: '#4F46E5',
+              borderWidth: 1.5,
+              borderRadius: 8,
+              maxBarThickness: 54,
+              datalabels: {
+                display: true,
+                anchor: 'end',
+                align: 'end',
+                offset: 2,
+                color: '#1E1B4B',
+                font: { weight: 'bold', size: 11 },
+                formatter: (val) => Number(val).toFixed(1) + '%'
+              }
+            },
+            {
+              type: 'line',
+              label: lineLabelText,
+              data: lineValues,
+              yAxisID: 'yNum',
+              borderColor: '#0D9488',
+              backgroundColor: '#0D9488',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: '#FFFFFF',
+              pointBorderColor: '#0D9488',
+              pointBorderWidth: 2.5,
+              datalabels: {
+                display: true,
+                anchor: 'start',
+                align: 'bottom',
+                offset: 4,
+                backgroundColor: 'rgba(255, 255, 255, 0.94)',
+                borderColor: '#0D9488',
+                borderWidth: 1,
+                borderRadius: 6,
+                padding: { top: 2, bottom: 2, left: 5, right: 5 },
+                color: '#0F766E',
+                font: { weight: 'bold', size: 10 },
+                formatter: (val) => Number(val).toFixed(2)
+              }
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { usePointStyle: true, padding: 16, font: { size: 12, weight: '600' } }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.94)',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex;
+                  if (idx === undefined || !rows[idx]) return '';
+                  const d = rows[idx];
+                  return [
+                    'Total New Member (H): ' + formatNumber(d.ytdTotalNew),
+                    'Target (J): ' + formatNumber(d.ytdTarget),
+                    'New/Hari/Toko (H/I): ' + formatDecimal(d.ytdNewPerDayPerStore),
+                    'Jumlah Toko: ' + formatNumber(d.storeCount)
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { autoSkip: false, maxRotation: 40, minRotation: 0, font: { size: 11, weight: '600' }, color: '#334155' }
+            },
+            yPct: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              suggestedMax: maxBar,
+              title: { display: true, text: 'Achievement YTD (%)', color: '#4338CA', font: { weight: 'bold', size: 11 } },
+              ticks: { callback: (v) => v + '%', font: { size: 11 } },
+              grid: { color: 'rgba(148, 163, 184, 0.2)' }
+            },
+            yNum: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              suggestedMax: maxLine,
+              title: { display: true, text: 'New Member / Hari / Toko', color: '#0F766E', font: { weight: 'bold', size: 11 } },
+              ticks: { callback: (v) => Number(v).toFixed(1), font: { size: 11 } },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+
+    /**
+     * Grafik MTD pada Menu Member MTD:
+     * - Bar 1: Jumlah New Member (Col D) dengan angka di atas bar
+     * - Bar 2: New Member / Toko / Hari (Col D ÷ Col C) dengan angka di atas bar
+     * - Garis: Kontribusi Sales Member % (Col F ÷ Col E) dengan label %
+     */
+    function buildMtdComboChart(canvasId, chartKey, rows, barLabelText, lineLabelText) {
+      destroyChartIfExists(chartKey);
+      const ctx = document.getElementById(canvasId);
+      if (!ctx) return;
+
+      const labels = rows.map(r => r.label);
+      const barValues = rows.map(r => toNum(r.mtdNewMember));
+      const paceBarValues = rows.map(r => Number(r.mtdNewPerStorePerDay.toFixed(2)));
+      const lineValues = rows.map(r => Number(r.mtdSalesContribPct.toFixed(2)));
+
+      const maxBar = Math.max(10, ...barValues) * 1.24;
+      const maxPaceAxis = Math.max(2.5, ...paceBarValues) * 1.35;
+      const maxLine = Math.max(10, ...lineValues) * 1.25;
+
+      state.charts[chartKey] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: barLabelText,
+              data: barValues,
+              yAxisID: 'yNum',
+              backgroundColor: 'rgba(139, 92, 246, 0.85)',
+              hoverBackgroundColor: 'rgba(124, 58, 237, 1)',
+              borderColor: '#7C3AED',
+              borderWidth: 1.5,
+              borderRadius: 8,
+              maxBarThickness: 44,
+              order: 3,
+              datalabels: {
+                display: true,
+                anchor: 'end',
+                align: 'end',
+                offset: 2,
+                color: '#4C1D95',
+                font: { weight: 'bold', size: 10 },
+                formatter: (val) => formatNumber(val)
+              }
+            },
+            {
+              type: 'bar',
+              label: 'New Member/Toko/Hari (D ÷ C)',
+              data: paceBarValues,
+              yAxisID: 'yPace',
+              backgroundColor: 'rgba(20, 184, 166, 0.86)',
+              hoverBackgroundColor: 'rgba(13, 148, 136, 1)',
+              borderColor: '#0D9488',
+              borderWidth: 1.5,
+              borderRadius: 8,
+              maxBarThickness: 38,
+              order: 2,
+              datalabels: {
+                display: true,
+                anchor: 'end',
+                align: 'end',
+                offset: 2,
+                color: '#0F766E',
+                font: { weight: 'bold', size: 10 },
+                formatter: (val) => Number(val).toFixed(2)
+              }
+            },
+            {
+              type: 'line',
+              label: lineLabelText,
+              data: lineValues,
+              yAxisID: 'yPct',
+              borderColor: '#F43F5E',
+              backgroundColor: '#F43F5E',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: '#FFFFFF',
+              pointBorderColor: '#F43F5E',
+              pointBorderWidth: 2.5,
+              order: 1,
+              datalabels: {
+                display: true,
+                anchor: 'end',
+                align: 'top',
+                offset: 4,
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                borderColor: '#F43F5E',
+                borderWidth: 1,
+                borderRadius: 6,
+                padding: { top: 2, bottom: 2, left: 5, right: 5 },
+                color: '#BE123C',
+                font: { weight: 'bold', size: 10 },
+                formatter: (val) => Number(val).toFixed(1) + '%'
+              }
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { usePointStyle: true, padding: 14, font: { size: 11, weight: '600' } }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.94)',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex;
+                  if (idx === undefined || !rows[idx]) return '';
+                  const d = rows[idx];
+                  return [
+                    'New Member (D): ' + formatNumber(d.mtdNewMember),
+                    'New/Toko/Hari (D/C): ' + formatDecimal(d.mtdNewPerStorePerDay),
+                    'Kontribusi Sales (F/E): ' + formatPct(d.mtdSalesContribPct),
+                    'Sales Member (F): ' + formatRupiah(d.mtdSalesMember),
+                    'Sales All (E): ' + formatRupiah(d.mtdSalesAll),
+                    'Toko Aktif: ' + formatNumber(d.storeCount)
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { autoSkip: false, maxRotation: 40, minRotation: 0, font: { size: 11, weight: '600' }, color: '#334155' }
+            },
+            yNum: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              suggestedMax: maxBar,
+              title: { display: true, text: 'Jumlah New Member (Col D)', color: '#5B21B6', font: { weight: 'bold', size: 11 } },
+              ticks: { callback: (v) => formatNumber(v), font: { size: 10 } },
+              grid: { color: 'rgba(148, 163, 184, 0.2)' }
+            },
+            yPace: {
+              type: 'linear',
+              display: false,
+              beginAtZero: true,
+              suggestedMax: maxPaceAxis
+            },
+            yPct: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              suggestedMax: maxLine,
+              title: { display: true, text: 'Kontribusi Sales Member (%)', color: '#BE123C', font: { weight: 'bold', size: 11 } },
+              ticks: { callback: (v) => v + '%', font: { size: 10 } },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+
+    /**
+     * Grafik MTD pada Rekapan Keseluruhan Per AM & Per AC:
+     * - Diagram Batang (Bar): New Member / Hari / Toko (D ÷ C) dengan angka di atas bar
+     * - Grafik Garis (Line): Kontribusi Sales Member % (F ÷ E) dengan label %
+     * (Total New Member dihapus agar grafik bersih dan mudah dibaca)
+     */
+    function buildOverviewMtdBarLineChart(canvasId, chartKey, rows) {
+      destroyChartIfExists(chartKey);
+      const ctx = document.getElementById(canvasId);
+      if (!ctx) return;
+
+      const labels = rows.map(r => r.label);
+      const paceBarVals = rows.map(r => Number(r.mtdNewPerStorePerDay.toFixed(2)));
+      const salesPctVals = rows.map(r => Number(r.mtdSalesContribPct.toFixed(2)));
+
+      const maxBarAxis = Math.max(2.5, ...paceBarVals) * 1.28;
+      const maxPctAxis = Math.max(10, ...salesPctVals) * 1.25;
+
+      state.charts[chartKey] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: 'New Member / Hari / Toko (D ÷ C)',
+              data: paceBarVals,
+              yAxisID: 'yBar',
+              backgroundColor: 'rgba(13, 148, 136, 0.85)',
+              hoverBackgroundColor: 'rgba(15, 118, 110, 1)',
+              borderColor: '#0F766E',
+              borderWidth: 1.5,
+              borderRadius: 8,
+              maxBarThickness: 52,
+              order: 2,
+              datalabels: {
+                display: true,
+                anchor: 'end',
+                align: 'end',
+                offset: 2,
+                color: '#115E59',
+                font: { weight: 'bold', size: 11 },
+                formatter: (v) => Number(v).toFixed(2)
+              }
+            },
+            {
+              type: 'line',
+              label: 'Kontribusi Sales Member (F ÷ E %)',
+              data: salesPctVals,
+              yAxisID: 'yPct',
+              borderColor: '#7C3AED',
+              backgroundColor: '#7C3AED',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: '#FFFFFF',
+              pointBorderColor: '#7C3AED',
+              pointBorderWidth: 2.5,
+              order: 1,
+              datalabels: {
+                display: true,
+                anchor: 'end',
+                align: 'top',
+                offset: 4,
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                borderColor: '#7C3AED',
+                borderWidth: 1,
+                borderRadius: 6,
+                padding: { top: 2, bottom: 2, left: 5, right: 5 },
+                color: '#5B21B6',
+                font: { weight: 'bold', size: 10 },
+                formatter: (v) => Number(v).toFixed(1) + '%'
+              }
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { usePointStyle: true, padding: 14, font: { size: 11, weight: '600' } }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.94)',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex;
+                  if (idx === undefined || !rows[idx]) return '';
+                  const d = rows[idx];
+                  return [
+                    'New/Hari/Toko (D/C): ' + formatDecimal(d.mtdNewPerStorePerDay),
+                    'Kontribusi Sales (F/E): ' + formatPct(d.mtdSalesContribPct),
+                    'Sales Member (F): ' + formatRupiah(d.mtdSalesMember),
+                    'Sales All (E): ' + formatRupiah(d.mtdSalesAll),
+                    'Toko Aktif: ' + formatNumber(d.storeCount)
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { autoSkip: false, maxRotation: 40, minRotation: 0, font: { size: 11, weight: '600' }, color: '#334155' }
+            },
+            yBar: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              suggestedMax: maxBarAxis,
+              title: { display: true, text: 'New Member / Hari / Toko', color: '#0F766E', font: { weight: 'bold', size: 11 } },
+              ticks: { callback: (v) => Number(v).toFixed(1), font: { size: 10 } },
+              grid: { color: 'rgba(148, 163, 184, 0.2)' }
+            },
+            yPct: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              suggestedMax: maxPctAxis,
+              title: { display: true, text: 'Kontribusi Sales Member (%)', color: '#5B21B6', font: { weight: 'bold', size: 11 } },
+              ticks: { callback: (v) => v + '%', font: { size: 10 } },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+
+    function renderOverviewCharts(filteredStores) {
+      const activeMtdStores = filteredStores.filter(s => !isClosedStoreMtd(s));
+
+      const ytdAmRows = aggregateByDimension(filteredStores, 'am', state.sort.overviewYtdAm, state.sortMetric.overviewYtdAm);
+      const ytdAcRows = aggregateByDimension(filteredStores, 'ac', state.sort.overviewYtdAc, state.sortMetric.overviewYtdAc);
+      const mtdAmRows = aggregateByDimension(activeMtdStores, 'am', state.sort.overviewMtdAm, state.sortMetric.overviewMtdAm);
+      const mtdAcRows = aggregateByDimension(activeMtdStores, 'ac', state.sort.overviewMtdAc, state.sortMetric.overviewMtdAc);
+
+      buildYtdComboChart('chartOverviewYtdAm', 'overviewYtdAm', ytdAmRows, 'Achievement YTD (%) [H/J]', 'New Member/Hari/Toko [H/I]');
+      buildYtdComboChart('chartOverviewYtdAc', 'overviewYtdAc', ytdAcRows, 'Achievement YTD (%) [H/J]', 'New Member/Hari/Toko [H/I]');
+      buildOverviewMtdBarLineChart('chartOverviewMtdAm', 'overviewMtdAm', mtdAmRows);
+      buildOverviewMtdBarLineChart('chartOverviewMtdAc', 'overviewMtdAc', mtdAcRows);
+    }
+
+    function renderYtdCharts(filteredStores) {
+      const amRows = aggregateByDimension(filteredStores, 'am', state.sort.ytdAm, state.sortMetric.ytdAm);
+      const acRows = aggregateByDimension(filteredStores, 'ac', state.sort.ytdAc, state.sortMetric.ytdAc);
+
+      buildYtdComboChart('chartYtdAm', 'ytdAm', amRows, 'Achievement YTD (%) [H/J]', 'New Member/Hari/Toko [H/I]');
+      buildYtdComboChart('chartYtdAc', 'ytdAc', acRows, 'Achievement YTD (%) [H/J]', 'New Member/Hari/Toko [H/I]');
+    }
+
+    function renderMtdCharts(filteredStores) {
+      const activeMtdStores = filteredStores.filter(s => !isClosedStoreMtd(s));
+
+      const amRows = aggregateByDimension(activeMtdStores, 'am', state.sort.mtdAm, state.sortMetric.mtdAm);
+      const acRows = aggregateByDimension(activeMtdStores, 'ac', state.sort.mtdAc, state.sortMetric.mtdAc);
+
+      buildMtdComboChart('chartMtdAm', 'mtdAm', amRows, 'Jumlah New Member (Col D)', 'Kontribusi Sales Member % (F/E)');
+      buildMtdComboChart('chartMtdAc', 'mtdAc', acRows, 'Jumlah New Member (Col D)', 'Kontribusi Sales Member % (F/E)');
+    }
+
+    // -----------------------------------------------------------------------
+    // TABEL DETAIL TOKO & PAGINASI
+    // -----------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderStoreTable(filteredStores) {
+      const tbody = document.getElementById('storeTableBody');
+      const total = filteredStores.length;
+      const size = state.pagination.pageSize;
+      const totalPages = Math.max(1, Math.ceil(total / size));
+
+      if (state.pagination.page > totalPages) state.pagination.page = totalPages;
+      const page = state.pagination.page;
+      const startIdx = (page - 1) * size;
+      const endIdx = Math.min(total, startIdx + size);
+      const pageRows = filteredStores.slice(startIdx, endIdx);
+
+      if (pageRows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" class="py-8 text-center text-slate-400">Tidak ada data toko yang sesuai dengan filter.</td></tr>';
+      } else {
+        tbody.innerHTML = pageRows.map(s => {
+          const y = s.ytd || {};
+          const m = s.mtd || {};
+          const yTotal = toNum(y.totalNewMember);
+          const yTarget = toNum(y.target);
+          const yHk = toNum(y.hk);
+          const achvPct = yTarget > 0 ? (yTotal / yTarget) * 100 : 0;
+          const perDayStore = yHk > 0 ? (yTotal / yHk) : 0;
+
+          const mNew = toNum(m.newMember);
+          const mSalesAll = toNum(m.salesAll);
+          const mSalesMember = toNum(m.salesMember);
+          const salesContrib = mSalesAll > 0 ? (mSalesMember / mSalesAll) * 100 : 0;
+
+          return `
+            <tr class="hover:bg-indigo-50/35 transition">
+              <td class="py-3 px-4 font-extrabold text-brand-indigo whitespace-nowrap">${escapeHtml(s.kdStore)}</td>
+              <td class="py-3 px-4 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(s.namaStore)}</td>
+              <td class="py-3 px-4 whitespace-nowrap text-slate-600">${escapeHtml(s.ac)}</td>
+              <td class="py-3 px-4 whitespace-nowrap text-slate-600">${escapeHtml(s.am)}</td>
+              <td class="py-3 px-4 text-right font-bold tabular-nums">${formatNumber(yTotal)}</td>
+              <td class="py-3 px-4 text-right tabular-nums text-slate-500">${formatNumber(yTarget)}</td>
+              <td class="py-3 px-4 text-right font-bold tabular-nums ${achvPct >= 100 ? 'text-emerald-600' : 'text-indigo-700'}">${formatPct(achvPct)}</td>
+              <td class="py-3 px-4 text-right font-bold tabular-nums text-brand-teal">${formatDecimal(perDayStore)}</td>
+              <td class="py-3 px-4 text-right font-bold tabular-nums text-amber-700">${formatNumber(mNew)}</td>
+              <td class="py-3 px-4 text-right font-bold tabular-nums text-brand-rose">${formatPct(salesContrib)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('tablePaginationInfo').textContent =
+        total === 0 ? 'Menampilkan 0 - 0 dari 0 data' : `Menampilkan ${startIdx + 1} - ${endIdx} dari ${total} data`;
+      document.getElementById('currentPageLabel').textContent = `Hal ${page} / ${totalPages}`;
+      document.getElementById('prevPageBtn').disabled = page <= 1;
+      document.getElementById('nextPageBtn').disabled = page >= totalPages;
+    }
+
+    document.getElementById('pageSizeSelect').addEventListener('change', (e) => {
+      state.pagination.pageSize = Number(e.target.value) || 25;
+      state.pagination.page = 1;
+      renderStoreTable(getFilteredStores());
+    });
+
+    document.getElementById('prevPageBtn').addEventListener('click', () => {
+      if (state.pagination.page > 1) {
+        state.pagination.page--;
+        renderStoreTable(getFilteredStores());
+      }
+    });
+
+    document.getElementById('nextPageBtn').addEventListener('click', () => {
+      state.pagination.page++;
+      renderStoreTable(getFilteredStores());
+    });
+  </script>
+</body>
+</html>
